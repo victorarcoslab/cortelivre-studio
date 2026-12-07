@@ -113,4 +113,11 @@ def enviar(video: Path, capa: Path | None, c: dict, quando: datetime) -> dict:
         out["capa"] = t.status_code == 200
         if t.status_code != 200:
             out["capa_erro"] = f"{t.status_code} {t.text[:160]}"
+    pl = next((f.get("playlist") for f in CFG["fontes"] if f["nome"] == c["fonte"]), None)
+    if pl:                                                  # playlist da pessoa (página do canal organizada por quem fala)
+        try:
+            requests.post("https://www.googleapis.com/youtube/v3/playlistItems", params={"part": "snippet"}, headers=_h(), timeout=60,
+                          json={"snippet": {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
+        except requests.RequestException:
+            pass
     return out

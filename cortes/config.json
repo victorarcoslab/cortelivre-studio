@@ -2,17 +2,17 @@
   "canal": {
     "nome": "Missão no Alvo",
     "arroba": "@MissaoNoAlvo",
-    "aviso": "Canal independente de cortes, feito por fãs. Não é canal oficial do MBL nem do Partido Missão. Os cortes seguem a liberação pública do grupo para canais de cortes (veja POLITICA_CORTES.md no repositório do canal). Titular do vídeo original: para pedir remoção, comente no vídeo ou use o e-mail da aba Sobre.",
+    "aviso": "Canal independente de cortes, feito por fãs. Não é canal oficial do MBL nem do Partido Missão. Os cortes seguem a liberação pública do grupo para canais de cortes (veja POLITICA_CORTES.md no repositório do canal). Titular do vídeo original: para pedir remoção, comente no vídeo que tiramos do ar.",
     "categoria": "25",
     "idioma": "pt-BR"
   },
   "fontes": [
-    {"id": "UCMLluq-qSne85Un73ToYI2w", "nome": "Renan Santos", "arroba": "@renansantosmbl", "peso": 3},
-    {"id": "UCkSjy-IOEq-eMtarZl2uH1Q", "nome": "Arthur do Val - MamãeFalei", "arroba": "@mamaefalei", "peso": 3},
-    {"id": "UCh1v_EBiec_vziumJemWSwg", "nome": "Partido Missão", "arroba": "@partidomissao", "peso": 2},
-    {"id": "UC8QAdpiEWAOg3AOCCFDCOYw", "nome": "MBL - Movimento Brasil Livre", "arroba": "@mblivre", "peso": 2},
-    {"id": "UCpHQyEuBXwYBvXC1_NResCg", "nome": "Kim Kataguiri", "arroba": "@kimkataguiri", "peso": 2},
-    {"id": "UCSKEBZK1vARYm9JAzzXuRCQ", "nome": "Ana Hering", "arroba": "@anahering", "peso": 2}
+    {"id": "UCMLluq-qSne85Un73ToYI2w", "nome": "Renan Santos", "playlist": "PLX1toZCWJ-8E", "arroba": "@renansantosmbl", "peso": 3},
+    {"id": "UCkSjy-IOEq-eMtarZl2uH1Q", "nome": "Arthur do Val - MamãeFalei", "playlist": "PLanGng7G6XAA", "arroba": "@mamaefalei", "peso": 3},
+    {"id": "UCh1v_EBiec_vziumJemWSwg", "nome": "Partido Missão", "playlist": "PLQuVckA0xxtw", "arroba": "@partidomissao", "peso": 2},
+    {"id": "UC8QAdpiEWAOg3AOCCFDCOYw", "nome": "MBL - Movimento Brasil Livre", "playlist": "PLF05yIi1ejfs", "arroba": "@mblivre", "peso": 2},
+    {"id": "UCpHQyEuBXwYBvXC1_NResCg", "nome": "Kim Kataguiri", "playlist": "PLKbnP5gkeRlc", "arroba": "@kimkataguiri", "peso": 2},
+    {"id": "UCSKEBZK1vARYm9JAzzXuRCQ", "nome": "Ana Hering", "playlist": "PLHQqUGNkR_2g", "arroba": "@anahering", "peso": 2}
   ],
   "por_dia": {"short": 3, "longo": 5},
   "por_video": {"short": 1, "longo": 2},
