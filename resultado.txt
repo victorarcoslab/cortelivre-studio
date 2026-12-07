@@ -1,0 +1,171 @@
+HANDLE mblivre 200 UC8QAdpiEWAOg3AOCCFDCOYw MBL - Movimento Brasil Livre - YouTube 4,78 mil inscritos
+HANDLE renansantosmbl 200 UCMLluq-qSne85Un73ToYI2w Renan Santos - YouTube 402 mil inscritos
+HANDLE arthurmoledoval 404 None 404 Not Found None
+HANDLE mamaefalei 200 UCkSjy-IOEq-eMtarZl2uH1Q Arthur do Val - MamãeFalei - YouTube 2,71 mi de inscritos
+HANDLE kimkataguiri 200 UCpHQyEuBXwYBvXC1_NResCg Kim Kataguiri - YouTube 10,8 mil inscritos
+HANDLE anahering 200 UCSKEBZK1vARYm9JAzzXuRCQ Ana Hering  - YouTube 19,6 mil inscritos
+HANDLE CortesdoMBL 200 UC_hb3-hOFioxkjGrhvUIbOA Cortes do MBL - YouTube 523 mil inscritos
+HANDLE MBLivreCortes 200 UCSjC7DyCjpBUE0I1r0xVrUw MBLivre Cortes - YouTube 6 inscritos
+HANDLE missaopartido 200 UC6OcRF56skV_K4vrv4PSNSg MIssão Partido - YouTube None
+HANDLE partidomissao 200 UCh1v_EBiec_vziumJemWSwg Partido Missão - YouTube 475 mil inscritos
+HANDLE guto.zacarias 404 None 404 Not Found None
+HANDLE amandavettorazzo 200 UCCgobOof8zmdCIwXrZwGP4Q amandavettorazzo - YouTube 52 inscritos
+HANDLE cristianobeiru 404 None 404 Not Found None
+HANDLE PodcastdoMBL 200 UCf3CaT684JbGtnozqQjs6fw Podcast do MBL - YouTube 4 inscritos
+RSS mblivre 200 15 ['MBL - Movimento Brasil Livre', 'EDUARDO ATACA NIKOLAS E BRIGA NO BOLSONARISMO FICA CADA VEZ MAIOR', 'ATAQUES CIBERNÉTICOS AUMENTARAM COM O AVANÇO DAS IAs', 'QUAL A RELAÇÃO DO USO DE IAS E A QUEDA DO BITCOIN?']
+RSS renansantosmbl 200 15 ['Renan Santos', 'ME MANDARAM TOMAR NAQUELE LUGAR  | ANÁLISES RENAIS | 07/12/2026', 'RENAN SANTOS | AULA INAUGURAL DA ACADEMIA MBL', 'E aí? Você é a favor ou contra?']
+RSS mamaefalei 200 15 ['Arthur do Val - MamãeFalei', 'AUXÍLIO BIZARRO EM RONDÔNIA', 'PLANTÃO ARTHUR DO VAL - FLÁVIO VAI SAIR DO PL', '1 MINUTO DE NOTÍCIAS']
+RSS kimkataguiri 200 15 ['Kim Kataguiri', 'As pessoas votam SEM SABER NADA de quem ganha seu voto.', 'Onde foi que nós falhamos?', 'Usei a SUA MÃE no meio da discussão']
+
+$ yt-dlp --flat-playlist --playlist-end 8 --print "%(id)s|%(title)s|%(duration)s" "https://www.youtube.com/@mblivre/videos"
+vTA0AZtKves|EDUARDO ATTACKS NIKOLAS AND INFIGHTING WITHIN BOLSONARISM GROWS LARGER|538
+rIHIeJVH0t0|WHAT IS THE CONNECTION BETWEEN THE USE OF AI AND THE BITCOIN CRASH?|853
+vgXu49mb2qQ|BOMBSHELL! RENAN SANTOS AGREES WITH FLÁVIO BOLSONARO'S STATEMENT|495
+zjJfZem0PoE|GOSPEL CRUISE FACES ONLINE BACKLASH WITH TICKETS COSTING UP TO R$ 44,000|515
+pT3PWdnRT9M|BOMBSHELL! PAULO FIGUEIREDO BLASTS VALDEMAR AND PL SET TO LOSE REPRESENTATIVES|1211
+JOelPSowNEM|Lula obtains court decision to receive R$ 1.5 million from the sale of his triplex apartment.|944
+byMcQH4LQ5Y|Eduardo suggests that Bolsonaro-supporting congressmen leave Brazil.|720
+9XnDCOBRHWk|THE 2 MILLION RESIGNATIONS AND THE END OF THE 6X1 WORK SCHEDULE|604
+ 
+[rc=0]
+VID vTA0AZtKves
+
+$ yt-dlp -F "https://www.youtube.com/watch?v=vTA0AZtKves"
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vTA0AZtKves
+[youtube] vTA0AZtKves: Downloading webpage
+[youtube] vTA0AZtKves: Downloading initial data API JSON
+[youtube] vTA0AZtKves: Downloading tv samsung client config
+[youtube] vTA0AZtKves: Downloading player 65ba00d2-tv
+[youtube] vTA0AZtKves: Downloading tv samsung player API JSON
+[youtube] vTA0AZtKves: Downloading visionos player API JSON
+WARNING: [youtube] vTA0AZtKves: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] vTA0AZtKves: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ 
+[rc=1]
+
+$ yt-dlp  -f "bv*[height<=720]+ba/b[height<=720]" --download-sections "*60-100" --force-keyframes-at-cuts -o "out/clip_default.%(ext)s" "https://www.youtube.com/watch?v=vTA0AZtKves"
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vTA0AZtKves
+[youtube] vTA0AZtKves: Downloading webpage
+[youtube] vTA0AZtKves: Downloading initial data API JSON
+[youtube] vTA0AZtKves: Downloading tv samsung client config
+[youtube] vTA0AZtKves: Downloading player 4478f82b-tv
+[youtube] vTA0AZtKves: Downloading tv samsung player API JSON
+[youtube] vTA0AZtKves: Downloading visionos player API JSON
+WARNING: [youtube] vTA0AZtKves: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] vTA0AZtKves: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ 
+[rc=1]
+CLIENT default rc 1 t=1s
+
+$ yt-dlp --extractor-args "youtube:player_client=tv" -f "bv*[height<=720]+ba/b[height<=720]" --download-sections "*60-100" --force-keyframes-at-cuts -o "out/clip_tv.%(ext)s" "https://www.youtube.com/watch?v=vTA0AZtKves"
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vTA0AZtKves
+[youtube] vTA0AZtKves: Downloading webpage
+[youtube] vTA0AZtKves: Downloading initial data API JSON
+[youtube] vTA0AZtKves: Downloading tv client config
+[youtube] vTA0AZtKves: Downloading player 4478f82b-tv
+[youtube] vTA0AZtKves: Downloading tv player API JSON
+WARNING: [youtube] vTA0AZtKves: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] vTA0AZtKves: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ 
+[rc=1]
+CLIENT tv rc 1 t=1s
+
+$ yt-dlp --extractor-args "youtube:player_client=android_vr" -f "bv*[height<=720]+ba/b[height<=720]" --download-sections "*60-100" --force-keyframes-at-cuts -o "out/clip_android_vr.%(ext)s" "https://www.youtube.com/watch?v=vTA0AZtKves"
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vTA0AZtKves
+[youtube] vTA0AZtKves: Downloading webpage
+[youtube] vTA0AZtKves: Downloading initial data API JSON
+[youtube] vTA0AZtKves: Downloading android vr player API JSON
+WARNING: [youtube] vTA0AZtKves: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] vTA0AZtKves: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ 
+[rc=1]
+CLIENT android_vr rc 1 t=1s
+
+$ yt-dlp --extractor-args "youtube:player_client=web_safari" -f "bv*[height<=720]+ba/b[height<=720]" --download-sections "*60-100" --force-keyframes-at-cuts -o "out/clip_web_safari.%(ext)s" "https://www.youtube.com/watch?v=vTA0AZtKves"
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vTA0AZtKves
+[youtube] vTA0AZtKves: Downloading webpage
+[youtube] vTA0AZtKves: Downloading initial data API JSON
+[youtube] vTA0AZtKves: Downloading web safari client config
+[youtube] vTA0AZtKves: Downloading web safari player API JSON
+WARNING: [youtube] vTA0AZtKves: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] vTA0AZtKves: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ 
+[rc=1]
+CLIENT web_safari rc 1 t=2s
+
+$ yt-dlp --extractor-args "youtube:player_client=mweb" -f "bv*[height<=720]+ba/b[height<=720]" --download-sections "*60-100" --force-keyframes-at-cuts -o "out/clip_mweb.%(ext)s" "https://www.youtube.com/watch?v=vTA0AZtKves"
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vTA0AZtKves
+[youtube] vTA0AZtKves: Downloading webpage
+[youtube] vTA0AZtKves: Downloading initial data API JSON
+[youtube] vTA0AZtKves: Downloading mweb client config
+[youtube] vTA0AZtKves: Downloading mweb player API JSON
+WARNING: [youtube] vTA0AZtKves: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] vTA0AZtKves: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ 
+[rc=1]
+CLIENT mweb rc 1 t=2s
+
+$ yt-dlp --extractor-args "youtube:player_client=ios" -f "bv*[height<=720]+ba/b[height<=720]" --download-sections "*60-100" --force-keyframes-at-cuts -o "out/clip_ios.%(ext)s" "https://www.youtube.com/watch?v=vTA0AZtKves"
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vTA0AZtKves
+[youtube] vTA0AZtKves: Downloading webpage
+[youtube] vTA0AZtKves: Downloading initial data API JSON
+[youtube] vTA0AZtKves: Downloading ios player API JSON
+WARNING: [youtube] vTA0AZtKves: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] vTA0AZtKves: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ 
+[rc=1]
+CLIENT ios rc 1 t=1s
+
+$ yt-dlp --extractor-args "youtube:player_client=web_embedded" -f "bv*[height<=720]+ba/b[height<=720]" --download-sections "*60-100" --force-keyframes-at-cuts -o "out/clip_web_embedded.%(ext)s" "https://www.youtube.com/watch?v=vTA0AZtKves"
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vTA0AZtKves
+[youtube] vTA0AZtKves: Downloading webpage
+[youtube] vTA0AZtKves: Downloading initial data API JSON
+[youtube] vTA0AZtKves: Downloading web embedded client config
+[youtube] vTA0AZtKves: Downloading player 65ba00d2-tv
+[youtube] vTA0AZtKves: Downloading web embedded player API JSON
+WARNING: [youtube] vTA0AZtKves: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] vTA0AZtKves: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ 
+[rc=1]
+CLIENT web_embedded rc 1 t=1s
+OK_CLIENT None
+
+$ ls -la out; for f in out/clip_*; do ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of csv=p=0 "$f"; done
+total 36
+drwxr-xr-x 2 runner runner  4096 Dec  7 19:05 .
+drwxr-xr-x 6 runner runner  4096 Dec  7 19:05 ..
+-rw-r--r-- 1 runner runner   482 Dec  7 19:05 ids.json
+-rw-r--r-- 1 runner runner 20846 Dec  7 19:05 rss_mblivre.xml
+out/clip_*: No such file or directory
+ 
+[rc=1]
+
+$ yt-dlp --skip-download --write-auto-subs --sub-langs "pt.*" --sub-format json3 -o "out/subs" "https://www.youtube.com/watch?v=vTA0AZtKves"; ls -la out
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vTA0AZtKves
+[youtube] vTA0AZtKves: Downloading webpage
+[youtube] vTA0AZtKves: Downloading initial data API JSON
+[youtube] vTA0AZtKves: Downloading tv samsung client config
+[youtube] vTA0AZtKves: Downloading player 4478f82b-tv
+[youtube] vTA0AZtKves: Downloading tv samsung player API JSON
+[youtube] vTA0AZtKves: Downloading visionos player API JSON
+total 36
+drwxr-xr-x 2 runner runner  4096 Dec  7 19:05 .
+drwxr-xr-x 6 runner runner  4096 Dec  7 19:05 ..
+-rw-r--r-- 1 runner runner   482 Dec  7 19:05 ids.json
+-rw-r--r-- 1 runner runner 20846 Dec  7 19:05 rss_mblivre.xml
+WARNING: [youtube] vTA0AZtKves: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] vTA0AZtKves: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ 
+[rc=0]
+ALT piped 521 
+ALT invidious 403 Endpoint disabled
+ALT cobalt 200 {"cobalt":{"version":"11.7.1","url":"https://sunny.imput.net/","startTime":"1793801807947","turnstileSitekey":"0x4AAAAAAAhUvTuTxLs2HYH4","services":["bilibili","bluesky","dailymotion","facebook","inst
