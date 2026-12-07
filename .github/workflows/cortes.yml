@@ -68,6 +68,12 @@ jobs:
             cortes/baixados
           include-hidden-files: true
           retention-days: 1
+      - name: apaga do PC tudo o que foi baixado (os arquivos já seguiram para a nuvem)
+        if: always()
+        run: |
+          if exist cortes\baixados rmdir /s /q cortes\baixados
+          if exist cortes\data rmdir /s /q cortes\data
+          if exist cortes\work rmdir /s /q cortes\work
 
   escolher:
     needs: [preparar, descobrir]
@@ -120,6 +126,12 @@ jobs:
             cortes/baixados
           include-hidden-files: true
           retention-days: 1
+      - name: apaga do PC tudo o que foi baixado (os arquivos já seguiram para a nuvem)
+        if: always()
+        run: |
+          if exist cortes\baixados rmdir /s /q cortes\baixados
+          if exist cortes\data rmdir /s /q cortes\data
+          if exist cortes\work rmdir /s /q cortes\work
 
   produzir:
     needs: [preparar, baixar]
