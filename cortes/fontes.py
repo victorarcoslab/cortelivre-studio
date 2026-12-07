@@ -7,6 +7,8 @@ import json, re, sys
 from datetime import timedelta
 from pathlib import Path
 import requests
+import shutil
+JS = ["--js-runtimes", "node"] if shutil.which("node") else []
 from comum import CFG, WORK, agora, de_iso, iso, ler, gravar, log, sh
 
 RSS = "https://www.youtube.com/feeds/videos.xml?channel_id="
@@ -46,7 +48,7 @@ def detalhes(vid: str) -> dict | None:
     base = WORK / f"src_{vid}"
     for f in WORK.glob(f"src_{vid}*"):
         f.unlink()
-    r = sh([sys.executable, "-m", "yt_dlp", "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "pt.*",
+    r = sh([sys.executable, "-m", "yt_dlp", *JS, "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "pt.*",
             "--sub-format", "json3", "--write-info-json", "--no-warnings", "-o", str(base),
             f"https://www.youtube.com/watch?v={vid}"], timeout=300, check=False)
     info = Path(str(base) + ".info.json")

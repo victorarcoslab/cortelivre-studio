@@ -2,6 +2,8 @@
 from __future__ import annotations
 import sys
 from datetime import timedelta
+import shutil
+JS = ["--js-runtimes", "node"] if shutil.which("node") else []
 from comum import CFG, BAIXADOS, BRT, agora, de_iso, iso, ler, gravar, log, alerta, sh, ffmpeg_bin
 import fontes, escolher
 
@@ -20,7 +22,7 @@ def baixar_trecho(c: dict) -> bool:
     a, b = max(0, c["inicio"] - 2.0), c["fim"] + 2.0
     c["folga_ini"] = round(c["inicio"] - a, 2)
     h = CFG["altura_download"]
-    r = sh([sys.executable, "-m", "yt_dlp", "-f", f"bv*[height<={h}][vcodec^=avc]+ba[ext=m4a]/bv*[height<={h}]+ba/b[height<={h}]",
+    r = sh([sys.executable, "-m", "yt_dlp", *JS, "-f", f"bv*[height<={h}][vcodec^=avc]+ba[ext=m4a]/bv*[height<={h}]+ba/b[height<={h}]",
             "--download-sections", f"*{a:.2f}-{b:.2f}", "--force-keyframes-at-cuts", "--merge-output-format", "mp4",
             "--ffmpeg-location", ffmpeg_bin(), "--no-warnings", "--no-part", "-o", str(out),
             f"https://www.youtube.com/watch?v={c['video']}"], timeout=1500, check=False)
