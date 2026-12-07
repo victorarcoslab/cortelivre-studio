@@ -1,0 +1,22 @@
+name: teste-download
+on:
+  push:
+    branches: ["claude/project-thread-vx7rfd"]
+    paths: ["teste/**", ".github/workflows/teste-download.yml"]
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q -U yt-dlp requests
+          sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y >/dev/null 2>&1 || true
+          echo "$HOME/.deno/bin" >> $GITHUB_PATH
+      - run: python teste/teste.py > resultado.txt 2>&1 || true
+      - run: |
+          mkdir -p /tmp/o && cp resultado.txt /tmp/o/ && cp -r out/* /tmp/o/ 2>/dev/null || true
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git checkout -q --orphan teste-out && git rm -rfq . && cp -r /tmp/o/* . && git add -A && git commit -qm "teste" && git push -qf origin teste-out
