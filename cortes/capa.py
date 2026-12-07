@@ -113,6 +113,33 @@ def escolher_quadros(video: str, ini: float, fim: float, alvo: float, m: dict | 
     return main, sec
 
 
+def de_terceiros(video: str) -> str:
+    """Nome do veículo se o trecho é a transmissão de uma emissora/portal/podcast de terceiros (marca na tela); senão ''."""
+    try:
+        cap = cv2.VideoCapture(video)
+        n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); qs = []
+        for f in (0.08, 0.35, 0.65, 0.92):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(n * f)); ok, img = cap.read()
+            if ok:
+                qs.append(cv2.resize(img, (960, 540)))
+        cap.release()
+        if not qs:
+            return ""
+        folha = str(Path(video).with_suffix(".terceiros.jpg"))
+        cv2.imwrite(folha, np.vstack([np.hstack(qs[:2]), np.hstack(qs[2:4])]) if len(qs) == 4 else qs[0])
+        from llm import ask_json
+        r = ask_json("Você confere direitos de imagem para um canal de cortes. Responda só JSON.",
+                     "A imagem junta 4 quadros de um vídeo publicado no canal de um político do MBL / Partido Missão. Olhe as marcas na tela "
+                     "(logotipo, tarja, cenário). O vídeo é a transmissão de um programa de EMISSORA DE TV/RÁDIO, PORTAL DE NOTÍCIAS ou PODCAST de "
+                     "terceiros (Jovem Pan, CNN, Band, Globo, GloboNews, Record, SBT, RedeTV, Gazeta, UOL, Flow etc.)? Marca do MBL, do Partido Missão "
+                     "ou do próprio político não conta. Vídeo de terceiro exibido só num canto/janela enquanto a pessoa comenta também não conta.\n"
+                     'JSON: {"terceiros": true|false, "veiculo": "nome ou vazio"}', images=[folha], temperature=0.1)
+        return (str(r.get("veiculo") or "emissora") if r.get("terceiros") is True else "")
+    except Exception as e:
+        print(f"[capa] conferência de terceiros indisponível ({str(e)[:100]})", flush=True)
+        return ""
+
+
 def _pil(bgr) -> Image.Image:
     return Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
 
