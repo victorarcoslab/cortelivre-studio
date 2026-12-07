@@ -8,7 +8,7 @@ from llm import ask_json
 PROIBIDAS = re.compile(r"\b(porra|caralh\w*|merda|put[ao]s?|fdp|foda\w*|vagabund\w+|bost\w+|desgraçad\w+|viad\w+|estupr\w+|suic[ií]d\w+)\b", re.I)
 
 SISTEMA = """Você é o revisor final de um canal independente de cortes de política. Recebe a TRANSCRIÇÃO de um trecho (fala real,
-legenda automática, sem pontuação) e os TEXTOS que o canal escreveu para publicar o corte. Seu trabalho é proteger o canal
+transcrição automática) e os TEXTOS que o canal escreveu para publicar o corte. Seu trabalho é proteger o canal
 de erro factual, difamação e perda de anúncios.
 
 Reprove (aprovado=false) se algum texto:
