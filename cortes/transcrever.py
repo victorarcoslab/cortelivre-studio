@@ -13,7 +13,11 @@ def transcrever(audio: Path) -> list[dict]:
     from faster_whisper import WhisperModel
     if _modelo is None:
         _modelo = WhisperModel(os.environ.get("WHISPER_MODELO", "small"), device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
-    segs, info = _modelo.transcribe(str(audio), language="pt", beam_size=1, word_timestamps=True, vad_filter=True,
+    # decodifica com o ffmpeg (o leitor embutido do faster-whisper quebra com PyAV novo)
+    import subprocess, numpy as np
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    onda = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+    segs, info = _modelo.transcribe(onda, language="pt", beam_size=1, word_timestamps=True, vad_filter=True,
                                     condition_on_previous_text=False)
     out = []
     for s in segs:
