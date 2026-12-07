@@ -1,7 +1,7 @@
 {
   "canal": {
-    "nome": "Missão Sem Rodeio",
-    "arroba": "@MissaoSemRodeio",
+    "nome": "Missão no Alvo",
+    "arroba": "@MissaoNoAlvo",
     "aviso": "Canal independente de cortes, feito por fãs. Não é canal oficial do MBL nem do Partido Missão. Os cortes seguem a liberação pública do grupo para canais de cortes (veja POLITICA_CORTES.md no repositório do canal). Titular do vídeo original: para pedir remoção, comente no vídeo ou use o e-mail da aba Sobre.",
     "categoria": "25",
     "idioma": "pt-BR"
@@ -14,9 +14,9 @@
     {"id": "UCpHQyEuBXwYBvXC1_NResCg", "nome": "Kim Kataguiri", "arroba": "@kimkataguiri", "peso": 2},
     {"id": "UCSKEBZK1vARYm9JAzzXuRCQ", "nome": "Ana Hering", "arroba": "@anahering", "peso": 2}
   ],
-  "por_dia": {"short": 4, "longo": 2},
-  "por_video": {"short": 2, "longo": 1},
-  "horarios_brt": {"short": ["07:30", "11:45", "17:30", "20:30"], "longo": ["12:15", "19:00"]},
+  "por_dia": {"short": 3, "longo": 5},
+  "por_video": {"short": 1, "longo": 2},
+  "horarios_brt": {"short": ["11:45", "17:30", "20:30"], "longo": ["07:00", "10:30", "13:30", "18:00", "21:00"]},
   "short": {"min_s": 28, "max_s": 80, "w": 1080, "h": 1920},
   "longo": {"min_s": 300, "max_s": 840, "w": 1920, "h": 1080},
   "idade_max_h": 40,

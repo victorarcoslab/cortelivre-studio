@@ -18,17 +18,24 @@ REGRAS QUE NÃO PODEM SER QUEBRADAS
    (isso derruba os anúncios). Se o trecho depende disso, não escolha o trecho.
 4. Não escolha trechos de pedido de voto, pedido de doação, propaganda de curso/produto, leitura de superchat,
    vinheta, ou em que a pessoa só lê notícia de outro veículo sem comentar.
-5. Cada momento precisa se entender sozinho: começa no início de uma ideia e termina com a ideia fechada.
+5. CORTE PRECISO (regra mais importante do canal). Antes de escolher, monte o "mapa" com TODOS os assuntos do vídeo e
+   onde cada um começa e termina. Cada momento começa na PRIMEIRA frase em que a pessoa entra no assunto (não no meio de
+   um raciocínio, não numa resposta sem a pergunta, não com "e", "mas", "então", "por isso" pendurados no que veio antes)
+   e termina na ÚLTIMA frase que fecha a ideia (conclusão, frase de efeito ou resposta completa), antes de a pessoa
+   mudar de assunto. Nunca termine em frase pela metade nem em gancho para o assunto seguinte.
 6. Use só tempos que existem na transcrição. inicio e fim em segundos.
 7. Nada de assuntos repetidos entre os momentos do mesmo vídeo.
 
 O QUE ENTREGAR (JSON)
-{{"shorts": [MOMENTO...], "longos": [MOMENTO...]}}
+{{"mapa": [{{"assunto": "...", "inicio": 0, "fim": 0}}, ...], "shorts": [MOMENTO...], "longos": [MOMENTO...]}}
 - shorts: até {n_short} momentos de {smin} a {smax} segundos, os mais fortes (frase de impacto, virada, dado surpreendente).
 - longos: até {n_longo} momento de {lmin} a {lmax} segundos (um bloco inteiro sobre um assunto só). Se o vídeo não tiver um
   bloco assim, devolva lista vazia.
 MOMENTO = {{
  "inicio": 123.4, "fim": 178.9,
+ "primeira_frase": "as 6 a 8 primeiras palavras do momento, copiadas EXATAMENTE da transcrição",
+ "ultima_frase": "as 6 a 8 últimas palavras do momento, copiadas EXATAMENTE da transcrição",
+ "abre_como": "como o momento abre o assunto (1 frase)", "fecha_como": "como o momento fecha a ideia (1 frase)",
  "nota": 1-10 (força do momento para quem nunca viu o vídeo),
  "titulo": "título do YouTube, até 70 caracteres, específico, com o nome de quem fala; sem CAIXA ALTA inteira",
  "gancho": "1 ou 2 frases (até 30 palavras no Short, até 45 no longo) que o NOSSO narrador fala antes do corte, dando o contexto que falta e a pergunta que o trecho responde. Sem repetir a fala.",
@@ -55,8 +62,30 @@ def transcricao(palavras: list[dict], bloco: float = 10.0) -> str:
     return "\n".join(linhas)
 
 
+def _norm(w: str) -> str:
+    return re.sub(r"[^a-z0-9à-ú]", "", w.lower())
+
+
+def ancora(palavras: list[dict], frase: str, t: float, fim: bool, janela: float = 25.0) -> int | None:
+    """Índice da palavra em que a frase citada começa (ou termina, se fim=True), procurando perto do tempo t."""
+    alvo = [x for x in (_norm(w) for w in str(frase).split()) if x]
+    if len(alvo) < 3:
+        return None
+    toks = [_norm(p["w"]) for p in palavras]
+    melhor, onde = 0.0, None
+    for i in range(len(palavras) - len(alvo) + 1):
+        ref = palavras[i + (len(alvo) - 1 if fim else 0)]["t"]
+        if abs(ref - t) > janela:
+            continue
+        iguais = sum(1 for k, a in enumerate(alvo) if toks[i + k] == a) / len(alvo)
+        nota = iguais - abs(ref - t) / (janela * 20)
+        if iguais >= 0.7 and nota > melhor:
+            melhor, onde = nota, i + (len(alvo) - 1 if fim else 0)
+    return onde
+
+
 def _ajusta(m: dict, palavras: list[dict], lim: dict, dur: float) -> dict | None:
-    """Confere o momento e encosta início/fim em pausas da fala."""
+    """Confere o momento e prende início/fim nas palavras exatas citadas pelo Gemini (ou, sem citação, numa pausa)."""
     try:
         a, b = float(m["inicio"]), float(m["fim"])
     except (KeyError, TypeError, ValueError):
@@ -66,13 +95,20 @@ def _ajusta(m: dict, palavras: list[dict], lim: dict, dur: float) -> dict | None
         return None
 
     def pausa_perto(t, antes):
-        # maior pausa entre palavras numa janela de 2,5 s em volta de t
         melhor, alvo = 0.0, t
         for i in range(1, len(ts)):
             if abs(ts[i] - t) <= 2.5 and ts[i] - ts[i - 1] > melhor:
                 melhor, alvo = ts[i] - ts[i - 1], (ts[i] - 0.25 if antes else ts[i - 1] + 0.9)
         return alvo
-    a, b = max(0.0, pausa_perto(a, True)), min(dur, pausa_perto(b, False))
+    i0 = ancora(palavras, m.get("primeira_frase", ""), a, False)
+    i1 = ancora(palavras, m.get("ultima_frase", ""), b, True)
+    preciso = i0 is not None and i1 is not None and i1 > i0
+    if preciso:
+        a = max(0.0, ts[i0] - 0.2)
+        prox = ts[i1 + 1] if i1 + 1 < len(ts) else dur
+        b = min(dur, min(prox - 0.05, ts[i1] + 1.0))
+    else:
+        a, b = max(0.0, pausa_perto(a, True)), min(dur, pausa_perto(b, False))
     d = b - a
     if d < lim["min_s"] * 0.85 or d > lim["max_s"] * 1.1:
         return None
@@ -92,7 +128,8 @@ def _ajusta(m: dict, palavras: list[dict], lim: dict, dur: float) -> dict | None
             "gancho": str(m["gancho"]).strip(), "contexto": str(m.get("contexto", "")).strip()[:48], "capa_linhas": ok,
             "capa_legenda": str(m.get("capa_legenda", "")).strip()[:40], "capa_tempo": round(min(max(ct, a), b) - a, 2),
             "descricao": str(m.get("descricao", "")).strip(), "tags": [str(t)[:30] for t in (m.get("tags") or [])][:12],
-            "assunto": str(m.get("assunto", "")).strip()}
+            "assunto": str(m.get("assunto", "")).strip(), "preciso": preciso,
+            "abre_como": str(m.get("abre_como", "")).strip(), "fecha_como": str(m.get("fecha_como", "")).strip()}
 
 
 def escolher(video: dict, assuntos_recentes: list[str]) -> list[dict]:
@@ -109,7 +146,7 @@ def escolher(video: dict, assuntos_recentes: list[str]) -> list[dict]:
     out = []
     for tipo, chave, lim in (("short", "shorts", s), ("longo", "longos", l)):
         bons = [x for x in (_ajusta(m, video["palavras"], lim, video["duracao"]) for m in (d.get(chave) or []) if isinstance(m, dict)) if x]
-        bons.sort(key=lambda x: -x["nota"])
+        bons.sort(key=lambda x: (-int(x["preciso"]), -x["nota"]))
         usados = []
         for m in bons:
             if m["nota"] < CFG["nota_minima"] or any(m["inicio"] < u["fim"] and u["inicio"] < m["fim"] for u in usados):
@@ -118,9 +155,11 @@ def escolher(video: dict, assuntos_recentes: list[str]) -> list[dict]:
             if len(usados) >= CFG["por_video"][tipo]:
                 break
         for i, m in enumerate(usados):
-            pal = [{"t": round(p["t"] - m["inicio"], 2), "w": p["w"]} for p in video["palavras"] if m["inicio"] - 0.2 <= p["t"] <= m["fim"]]
+            pal = [{"t": round(p["t"] - m["inicio"], 2), "w": p["w"]} for p in video["palavras"] if m["inicio"] - 0.05 <= p["t"] <= m["fim"]]
+            antes = " ".join(p["w"] for p in video["palavras"] if m["inicio"] - 25 <= p["t"] < m["inicio"] - 0.05)
+            depois = " ".join(p["w"] for p in video["palavras"] if m["fim"] < p["t"] <= m["fim"] + 25)
             out.append({**m, "tipo": tipo, "clip": f"{video['id']}_{tipo[0]}{i + 1}", "video": video["id"], "video_titulo": video["titulo"],
-                        "fonte": video["fonte"]["nome"], "fonte_arroba": video["fonte"].get("arroba", ""), "palavras": pal,
+                        "fonte": video["fonte"]["nome"], "fonte_arroba": video["fonte"].get("arroba", ""), "palavras": pal, "antes": antes, "depois": depois,
                         "publicado": video["publicado"], "status": "novo"})
     log(f"[escolher] {video['id']}: {sum(1 for o in out if o['tipo'] == 'short')} shorts, {sum(1 for o in out if o['tipo'] == 'longo')} longos")
     return out

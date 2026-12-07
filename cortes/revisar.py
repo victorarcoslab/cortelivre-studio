@@ -16,15 +16,20 @@ Reprove (aprovado=false) se algum texto:
 - apresenta como FATO uma acusação ou ofensa contra pessoa/grupo (precisa estar atribuída a quem fala, ou em forma de pergunta);
 - tem palavrão, insulto, violência gráfica, conteúdo sexual ou pedido de voto/doação;
 - erra o nome de quem fala.
+CORTE PRECISO: você também recebe o que foi dito logo ANTES e logo DEPOIS do trecho. Reprove (corte_ok=false) se o trecho
+começa no meio de um raciocínio (depende do que veio antes para se entender, abre com resposta sem a pergunta, ou com
+"e/mas/então/por isso" pendurado), se termina com frase ou ideia pela metade, ou se o assunto claramente continua no
+DEPOIS e o trecho parou antes da conclusão. Se o trecho abre o assunto e fecha a ideia, corte_ok=true.
 Se der para consertar trocando poucas palavras, devolva os campos corrigidos em "correcoes" (mesmas chaves: titulo, gancho,
 contexto, capa_legenda, descricao, capa_linhas) e aprovado=true. Se o problema é o próprio trecho, aprovado=false.
-Responda JSON: {"aprovado": true|false, "confianca": 0-1, "motivo": "curto", "correcoes": {}}"""
+Responda JSON: {"aprovado": true|false, "corte_ok": true|false, "confianca": 0-1, "motivo": "curto", "correcoes": {}}"""
 
 
 def revisar(c: dict) -> tuple[bool, str]:
     fala = " ".join(p["w"] for p in c.get("palavras", []))
     capa = " / ".join(" ".join(s["t"] for s in l) for l in c["capa_linhas"])
     user = (f"QUEM FALA / CANAL DE ORIGEM: {c['fonte']}\nVÍDEO ORIGINAL: {c['video_titulo']}\n\nTRANSCRIÇÃO DO TRECHO:\n{fala}\n\n"
+            f"O QUE FOI DITO LOGO ANTES (fora do corte): ...{c.get('antes', '')}\n\nO QUE FOI DITO LOGO DEPOIS (fora do corte): {c.get('depois', '')}...\n\n"
             f"TEXTOS DO CANAL:\ntitulo: {c['titulo']}\ngancho (narrado antes do corte): {c['gancho']}\ncontexto (faixa no topo): {c['contexto']}\n"
             f"capa (texto enorme): {capa}\ncapa_legenda (balão): {c['capa_legenda']}\ndescricao: {c['descricao']}")
     try:
@@ -42,6 +47,9 @@ def revisar(c: dict) -> tuple[bool, str]:
     textos = " ".join([c["titulo"], c["gancho"], c["contexto"], c["capa_legenda"], " ".join(s["t"] for l in c["capa_linhas"] for s in l)])
     if PROIBIDAS.search(textos):
         return False, "palavra que derruba anúncio em título/capa/gancho"
+    if d.get("corte_ok") is False:
+        log(f"[revisar] {c['clip']}: REPROVADO, corte começa ou termina no meio da ideia ({str(d.get('motivo', ''))[:120]})")
+        return False, "corte impreciso: " + str(d.get("motivo", ""))
     ok = bool(d.get("aprovado")) and float(d.get("confianca", 0) or 0) >= 0.6
     log(f"[revisar] {c['clip']}: {'aprovado' if ok else 'REPROVADO'} ({d.get('motivo', '')[:120]})")
     return ok, str(d.get("motivo", ""))

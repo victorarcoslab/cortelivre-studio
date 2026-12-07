@@ -1,6 +1,6 @@
 # cortelivre-studio
 
-Canal **Missão Sem Rodeio** (@MissaoSemRodeio): canal independente de cortes (YouTube Shorts + cortes longos) dos vídeos de Renan Santos, Arthur do Val, Kim Kataguiri,
+Canal **Missão no Alvo** (@MissaoNoAlvo): canal independente de cortes (YouTube Shorts + cortes longos) dos vídeos de Renan Santos, Arthur do Val, Kim Kataguiri,
 Ana Hering, MBL e Partido Missão. Tudo automático e grátis: GitHub Actions + Gemini (free tier) + Kokoro. Sem API do Claude.
 
 ## Como funciona (`.github/workflows/cortes.yml`, 6 rodadas por dia)
@@ -14,7 +14,7 @@ Ana Hering, MBL e Partido Missão. Tudo automático e grátis: GitHub Actions + 
    `cortes/capa.py` faz a capa (print do vídeo + texto enorme); `cortes/publicar.py` agenda no YouTube.
 
 ## Ajustes
-- `cortes/config.json`: canais de origem, quantos vídeos por dia (4 Shorts + 2 longos), horários (Brasília), voz.
+- `cortes/config.json`: canais de origem, quantos vídeos por dia (3 Shorts + 5 cortes longos), horários (Brasília), voz.
 - `cortes/modo.json`: `ativo` (rodadas automáticas) e `publicar` (false = ensaio, não posta).
 - Ensaio: mudar `cortes/rodar.json` num ramo `claude/...` roda tudo sem postar e deixa amostras no ramo `amostras`.
 

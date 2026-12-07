@@ -17,7 +17,7 @@ def faltam_hoje(fila: list[dict]) -> dict:
 
 def baixar_trecho(c: dict) -> bool:
     out = BAIXADOS / f"{c['clip']}.mp4"
-    a, b = max(0, c["inicio"] - 1.0), c["fim"] + 1.0
+    a, b = max(0, c["inicio"] - 2.0), c["fim"] + 2.0
     c["folga_ini"] = round(c["inicio"] - a, 2)
     h = CFG["altura_download"]
     r = sh([sys.executable, "-m", "yt_dlp", "-f", f"bv*[height<={h}][vcodec^=avc]+ba[ext=m4a]/bv*[height<={h}]+ba/b[height<={h}]",

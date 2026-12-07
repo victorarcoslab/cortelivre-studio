@@ -34,10 +34,10 @@ def quadro(video: str, t: float):
     return fr if ok else None
 
 
-def escolher_quadros(video: str, ini: float, fim: float, alvo: float):
-    """(principal, rosto, secundário): quadro nítido com o maior rosto perto do tempo sugerido + o quadro mais diferente."""
-    n = 16
-    ts = sorted({round(ini + (fim - ini) * (i + 0.5) / n, 2) for i in range(n)} | {round(alvo + d, 2) for d in (-1.2, -0.5, 0, 0.5, 1.2) if ini <= alvo + d <= fim})
+def _amostras(video: str, ini: float, fim: float, alvo: float) -> list[dict]:
+    """Quadros candidatos do trecho com rosto medido: 1 a cada ~1,2 s (no máximo 45) + vizinhos do tempo sugerido."""
+    n = int(min(45, max(14, (fim - ini) / 1.2)))
+    ts = sorted({round(ini + (fim - ini) * (i + 0.5) / n, 2) for i in range(n)} | {round(alvo + d, 2) for d in (-1.0, -0.4, 0, 0.4, 1.0) if ini <= alvo + d <= fim})
     cands = []
     for t in ts:
         fr = quadro(video, t)
@@ -49,13 +49,67 @@ def escolher_quadros(video: str, ini: float, fim: float, alvo: float):
         perto = 1.25 if abs(t - alvo) <= 1.5 else 1.0
         hist = cv2.normalize(cv2.calcHist([cv2.resize(fr, (160, 90))], [0, 1, 2], None, [8, 8, 8], [0, 256] * 3), None).flatten()
         cands.append({"t": t, "fr": fr, "rosto": fs[0] if fs else None, "nota": (area * 40 + 0.2) * min(nit, 400) * perto, "hist": hist})
+    return cands
+
+
+def _folha(cands: list[dict], out: str) -> None:
+    """Folha numerada dos candidatos (4 colunas) para o Gemini escolher."""
+    w, h, cols = 480, 270, 4
+    lin = (len(cands) + cols - 1) // cols
+    folha = Image.new("RGB", (cols * w, lin * h), (0, 0, 0)); d = ImageDraw.Draw(folha)
+    f = _fonte(BLACK, 54)
+    for i, c in enumerate(cands):
+        x, y = (i % cols) * w, (i // cols) * h
+        folha.paste(_pil(c["fr"]).resize((w, h)), (x, y))
+        d.text((x + 12, y + 4), str(i + 1), font=f, fill=(255, 230, 0), stroke_width=6, stroke_fill=(0, 0, 0))
+    folha.save(out, quality=85)
+
+
+def escolher_quadros(video: str, ini: float, fim: float, alvo: float, m: dict | None = None):
+    """(principal, secundário). O principal é o rosto de quem fala num momento expressivo e ligado ao assunto:
+    os 12 melhores quadros com rosto vão numa folha numerada e o Gemini escolhe; sem Gemini vale a medida (rosto
+    grande + nitidez). O secundário só existe se houver outro rosto/imagem do assunto no próprio vídeo."""
+    cands = _amostras(video, ini, fim, alvo)
     if not cands:
         raise RuntimeError("não consegui ler quadros do vídeo")
-    main = max(cands, key=lambda c: c["nota"])
-    outros = [c for c in cands if abs(c["t"] - main["t"]) > 2]
-    sec = None
-    if outros:
-        sec = min(outros, key=lambda c: cv2.compareHist(main["hist"], c["hist"], cv2.HISTCMP_CORREL) - (0.15 if c["rosto"] else 0))
+    com_rosto = sorted([c for c in cands if c["rosto"]], key=lambda c: -c["nota"])
+    finalistas = []
+    for c in com_rosto:                                   # espalhados no tempo, sem quadros quase iguais
+        if all(abs(c["t"] - o["t"]) > 0.8 for o in finalistas):
+            finalistas.append(c)
+        if len(finalistas) >= 12:
+            break
+    extras = [c for c in cands if not c["rosto"]]
+    if extras and finalistas:                              # até 4 quadros sem rosto (tela, notícia, outra cena) para o quadro menor
+        extras = sorted(extras, key=lambda c: cv2.compareHist(finalistas[0]["hist"], c["hist"], cv2.HISTCMP_CORREL))[:4]
+    else:
+        extras = []
+    if not finalistas:
+        return max(cands, key=lambda c: c["nota"]), None
+    main, sec = finalistas[0], None
+    if m is not None and len(finalistas) > 1:
+        try:
+            from llm import ask_json
+            todos = finalistas + extras
+            folha = str(Path(video).with_suffix(".folha.jpg"))
+            _folha(todos, folha)
+            texto = " ".join(s["t"] for l in m.get("capa_linhas", []) for s in l)
+            r = ask_json("Você escolhe a foto da capa (thumbnail) de um vídeo de política no YouTube. Responda só JSON.",
+                         f"A imagem é uma folha com quadros numerados do próprio vídeo. Título: {m.get('titulo', '')}. Texto grande da capa: {texto}. "
+                         f"Quem fala: {m.get('fonte', '')}. Assunto: {m.get('assunto', '')}.\n"
+                         "1) principal: o número do quadro em que QUEM FALA aparece de frente, com o rosto nítido, olhos abertos e a expressão mais forte "
+                         "e que combina com o título (indignado, irônico, sério, rindo...). Nunca escolha boca torta no meio de uma sílaba, olho fechado, "
+                         "rosto cortado, borrado ou coberto por texto.\n"
+                         "2) secundario: o número de um quadro que mostra OUTRA pessoa ou a imagem do assunto de que se fala (vídeo exibido, notícia, foto), "
+                         "se existir; se todos mostram a mesma pessoa no mesmo cenário, responda 0.\n"
+                         'JSON: {"principal": n, "secundario": n, "motivo": "curto"}', images=[folha], temperature=0.2)
+            i, j = int(r.get("principal", 0)), int(r.get("secundario", 0) or 0)
+            if 1 <= i <= len(todos) and todos[i - 1]["rosto"]:
+                main = todos[i - 1]
+            if 1 <= j <= len(todos) and j != i:
+                sec = todos[j - 1]
+        except Exception as e:
+            print(f"[capa] Gemini não escolheu o quadro ({str(e)[:120]}); vale a medida", flush=True)
     return main, sec
 
 
@@ -73,7 +127,7 @@ def recorte(c: dict, W: int, H: int, fx: float, fy: float, frac_rosto: float) ->
     cx, cy = iw / 2, ih / 2
     if c["rosto"]:
         x, y, w, h = c["rosto"]
-        z = min(1.9, max(1.0, (h / frac_rosto) and (ch / (h / frac_rosto))))
+        z = min(2.6, max(1.0, (h / frac_rosto) and (ch / (h / frac_rosto))))
         ch, cw = ch / z, cw / z
         cx, cy = x + w / 2 - (fx - 0.5) * cw, y + h / 2 - (fy - 0.5) * ch
     x0 = min(max(0, cx - cw / 2), iw - cw); y0 = min(max(0, cy - ch / 2), ih - ch)
@@ -157,22 +211,27 @@ def _legenda(img: Image.Image, texto: str, cx: int, y: int, tam: int, larg_max: 
 
 def capa_longo(video: str, m: dict, out: str, ini: float, fim: float) -> str:
     W, H = 1280, 720
-    main, sec = escolher_quadros(video, ini, fim, ini + m.get("capa_tempo", 0))
-    img = recorte(main, W, H, 0.70, 0.36, 0.50)
+    main, sec = escolher_quadros(video, ini, fim, ini + m.get("capa_tempo", 0), m)
     if sec is not None:
+        img = recorte(main, W, H, 0.72, 0.36, 0.56)
         iw, ih = 470, 300
-        box = recorte(sec, iw, ih, 0.5, 0.45, 0.55)
+        box = recorte(sec, iw, ih, 0.5, 0.45, 0.6)
         mask = Image.new("L", (iw, ih), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, iw, ih), 22, fill=255)
         x0, y0 = 26, 62
         sombra = Image.new("RGBA", (iw + 60, ih + 60), (0, 0, 0, 0))
         ImageDraw.Draw(sombra).rounded_rectangle((30, 34, iw + 30, ih + 34), 26, fill=(0, 0, 0, 170))
-        img.paste(sombra.filter(ImageFilter.GaussianBlur(12)), (x0 - 30, y0 - 30), sombra.filter(ImageFilter.GaussianBlur(12)))
+        sombra = sombra.filter(ImageFilter.GaussianBlur(12))
+        img.paste(sombra, (x0 - 30, y0 - 30), sombra)
         ImageDraw.Draw(img).rounded_rectangle((x0 - 6, y0 - 6, x0 + iw + 6, y0 + ih + 6), 26, fill=(255, 255, 255))
         img.paste(box, (x0, y0), mask)
         _legenda(img, m.get("capa_legenda", ""), x0 + iw // 2, 8, 40, iw + 30)
         seta(img, (x0 + iw - 40, y0 + 70), (x0 + iw + 150, y0 + 120), curva=-0.45, esp=18)
     else:
-        _legenda(img, m.get("capa_legenda", ""), 300, 26, 46, 560)
+        # só quem fala: rosto bem grande à direita, fala curta no topo esquerdo com a seta apontando para o rosto
+        img = recorte(main, W, H, 0.66, 0.37, 0.62)
+        if m.get("capa_legenda"):
+            _legenda(img, m["capa_legenda"], 300, 44, 50, 540)
+            seta(img, (330, 130), (520, 235), curva=0.35, esp=18)
     _degrade(img, int(H * 0.50))
     linhas_texto(img, m["capa_linhas"], W - 50, H - 4, 150)
     img.save(out, quality=92)
@@ -182,7 +241,7 @@ def capa_longo(video: str, m: dict, out: str, ini: float, fim: float) -> str:
 def cartao_short(video: str, m: dict, out: str, ini: float, fim: float) -> str:
     """Cartão de abertura do Short (1080x1920), usado nos 2 a 4 s do gancho narrado."""
     W, H = 1080, 1920
-    main, _ = escolher_quadros(video, ini, fim, ini + m.get("capa_tempo", 0))
+    main, _ = escolher_quadros(video, ini, fim, ini + m.get("capa_tempo", 0), m)
     img = recorte(main, W, H, 0.5, 0.33, 0.30)
     _degrade(img, int(H * 0.50), 215)
     y = linhas_texto(img, m["capa_linhas"], W - 70, int(H * 0.86), 190)

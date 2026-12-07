@@ -30,6 +30,21 @@ def silencios(src, a: float, b: float, minimo: float) -> list[tuple[float, float
     return [(a + max(0, s), a + e) for s, e in zip(ini, fim + [b - a] * (len(ini) - len(fim)))]
 
 
+def ajuste_fino(src, a: float, b: float) -> tuple[float, float]:
+    """Encosta o início e o fim do corte na pausa real da fala (o tempo da legenda automática erra alguns décimos):
+    começa logo depois do silêncio que antecede a primeira frase e termina quando a última frase acaba de soar."""
+    total = duracao(src)
+    x0, x1 = max(0.0, a - 1.3), min(total, b + 1.6)
+    sil = silencios(src, x0, x1, 0.22)
+    ini = [e for s_, e in sil if a - 1.3 <= e <= a + 0.35]
+    if ini:
+        a = max(0.0, min(ini, key=lambda e: abs(e - a)) - 0.07)
+    fim = [s_ for s_, e in sil if b - 0.45 <= s_ <= b + 1.5 and e - s_ >= 0.22]
+    if fim:
+        b = min(total - 0.03, min(fim, key=lambda s_: abs(s_ - b)) + 0.18)
+    return a, b
+
+
 def trechos(src, a: float, b: float, tipo: str, palavras_t: list[float]) -> list[dict]:
     """Intervalos que ficam (tempo da fonte), já com o nível de zoom de cada um."""
     curto = tipo == "short"
@@ -209,6 +224,7 @@ def editar(c: dict, src: Path) -> dict:
     wd = WORK / c["clip"]; wd.mkdir(parents=True, exist_ok=True)
     folga = c.get("folga_ini", 1.0)
     a, b = folga, min(duracao(src) - 0.05, folga + (c["fim"] - c["inicio"]))
+    a, b = ajuste_fino(src, a, b)
     pal_src = [{"t": p["t"] + folga, "w": p["w"]} for p in c.get("palavras", [])]
     segs = trechos(src, a, b, tipo, [p["t"] for p in pal_src])
     rosto_por_trecho(src, segs, 1.0 if curto else 3.0)
