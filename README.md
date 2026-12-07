@@ -1,6 +1,6 @@
 # cortelivre-studio
 
-Canal independente de cortes (YouTube Shorts + cortes longos) dos vídeos de Renan Santos, Arthur do Val, Kim Kataguiri,
+Canal **Missão Sem Rodeio** (@MissaoSemRodeio): canal independente de cortes (YouTube Shorts + cortes longos) dos vídeos de Renan Santos, Arthur do Val, Kim Kataguiri,
 Ana Hering, MBL e Partido Missão. Tudo automático e grátis: GitHub Actions + Gemini (free tier) + Kokoro. Sem API do Claude.
 
 ## Como funciona (`.github/workflows/cortes.yml`, 6 rodadas por dia)
