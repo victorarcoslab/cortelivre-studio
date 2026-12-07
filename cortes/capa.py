@@ -167,9 +167,32 @@ def _fonte(path: str, size: int):
     return ImageFont.truetype(path, size)
 
 
+def _duas_linhas(linhas: list[list[dict]], larg_max: int, tam_max: int) -> list[list[dict]]:
+    """Texto ENORME sempre: uma linha comprida (que encolheria a letra) vira duas linhas equilibradas, mantendo as cores."""
+    if len(linhas) != 1:
+        return linhas
+    pal = [{"t": w, "cor": s.get("cor", "branco")} for s in linhas[0] for w in s["t"].split()]
+    f = _fonte(BLACK, tam_max)
+    if len(pal) < 2 or f.getlength(" ".join(p["t"] for p in pal)) <= larg_max * 0.92:
+        return linhas
+    larg = lambda ps: f.getlength(" ".join(p["t"] for p in ps))
+    k = min(range(1, len(pal)), key=lambda i: max(larg(pal[:i]), larg(pal[i:])))
+
+    def junta(ps):
+        out = []
+        for p in ps:
+            if out and out[-1]["cor"] == p["cor"]:
+                out[-1]["t"] += " " + p["t"]
+            else:
+                out.append(dict(p))
+        return out
+    return [junta(pal[:k]), junta(pal[k:])]
+
+
 def linhas_texto(img: Image.Image, linhas: list[list[dict]], larg_max: int, y_base: int, tam_max: int, entre: float = 1.02) -> int:
     """Desenha as linhas enormes (de baixo para cima a partir de y_base). Devolve o y do topo do bloco."""
     d = ImageDraw.Draw(img)
+    linhas = _duas_linhas(linhas, larg_max, tam_max)
     y = y_base
     for segs in reversed(linhas):
         texto = " ".join(s["t"] for s in segs)
@@ -251,7 +274,7 @@ def capa_longo(video: str, m: dict, out: str, ini: float, fim: float) -> str:
         img.paste(sombra, (x0 - 30, y0 - 30), sombra)
         ImageDraw.Draw(img).rounded_rectangle((x0 - 6, y0 - 6, x0 + iw + 6, y0 + ih + 6), 26, fill=(255, 255, 255))
         img.paste(box, (x0, y0), mask)
-        _legenda(img, m.get("capa_legenda", ""), x0 + iw // 2, 8, 40, iw + 30)
+        _legenda(img, m.get("capa_legenda", ""), x0 + iw // 2, 4, 48, iw + 60)
         seta(img, (x0 + iw - 40, y0 + 70), (x0 + iw + 150, y0 + 120), curva=-0.45, esp=18)
     else:
         # só quem fala: rosto bem grande à direita, fala curta no topo esquerdo com a seta apontando para o rosto
@@ -259,8 +282,8 @@ def capa_longo(video: str, m: dict, out: str, ini: float, fim: float) -> str:
         if m.get("capa_legenda"):
             _legenda(img, m["capa_legenda"], 300, 44, 50, 540)
             seta(img, (330, 130), (520, 235), curva=0.35, esp=18)
-    _degrade(img, int(H * 0.50))
-    linhas_texto(img, m["capa_linhas"], W - 50, H - 4, 150)
+    _degrade(img, int(H * 0.42))
+    linhas_texto(img, m["capa_linhas"], W - 40, H - 4, 178)
     img.save(out, quality=92)
     return out
 
