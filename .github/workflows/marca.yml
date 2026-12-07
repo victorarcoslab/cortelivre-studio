@@ -1,0 +1,27 @@
+name: marca
+# Baixa a foto de perfil atual do canal e guarda no ramo `amostras` (para conferir banner e marca-d'água).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["cortes/marca.json"]
+permissions: {contents: write}
+jobs:
+  foto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: foto do canal
+        env:
+          ENV_FILES: ${{ secrets.ENV_FILES }}
+        run: |
+          echo "$ENV_FILES" | base64 -d | tar xz
+          pip install -q pillow requests
+          python cortes/marca.py /tmp/marca
+      - name: guarda no ramo amostras
+        run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git worktree add -q --detach /tmp/wt && cd /tmp/wt
+          git checkout -q --orphan amostras && git rm -rfq . && cp /tmp/marca/*.png .
+          git add -A && git commit -qm "foto do canal" && git push -qf origin amostras
