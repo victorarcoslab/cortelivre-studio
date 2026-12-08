@@ -1,0 +1,497 @@
+{
+ "inicio": 472.96,
+ "fim": 516.01,
+ "nota": 9.0,
+ "titulo": "Renan Santos explica como o capitalismo lucra com o anticapitalismo",
+ "gancho": "Já se perguntou como bandas bilionárias continuam fingindo que são anticapitalistas?",
+ "contexto": "Crítica à Indústria Cultural",
+ "capa_linhas": [
+  [
+   {
+    "t": "CAPITALISMO",
+    "cor": "amarelo"
+   },
+   {
+    "t": "ENGOLIU",
+    "cor": "vermelho"
+   }
+  ],
+  [
+   {
+    "t": "A",
+    "cor": "branco"
+   },
+   {
+    "t": "ESQUERDA?",
+    "cor": "branco"
+   }
+  ]
+ ],
+ "capa_legenda": "tudo vira mercadoria",
+ "capa_tempo": 19.04,
+ "descricao": "Renan Santos aborda a visão filosófica de Adorno sobre a indústria cultural e a absorção do discurso anti-sistema pelo mercado.",
+ "tags": [
+  "Renan Santos",
+  "MBL",
+  "Teodoro Adorno",
+  "Indústria Cultural",
+  "Capitalismo",
+  "Filosofia Política",
+  "Contracultura"
+ ],
+ "assunto": "Capitalismo e arte",
+ "preciso": true,
+ "abre_como": "Renan explica como o sistema econômico absorve as críticas para lucrar.",
+ "fecha_como": "Finaliza conceituando como a contracultura se tornou a própria norma hegemônica.",
+ "afinado": [
+  -28,
+  11
+ ],
+ "tipo": "short",
+ "clip": "IxbRGTVH-LY_s1",
+ "video": "IxbRGTVH-LY",
+ "video_titulo": "ME MANDARAM TOMAR NAQUELE LUGAR  | ANÁLISES RENAIS | 07/12/2026",
+ "fonte": "Renan Santos",
+ "fonte_arroba": "@renansantosmbl",
+ "palavras": [
+  {
+   "t": 0.46,
+   "w": "contracultura"
+  },
+  {
+   "t": 1.14,
+   "w": "em"
+  },
+  {
+   "t": 1.3,
+   "w": "algum"
+  },
+  {
+   "t": 1.44,
+   "w": "momento"
+  },
+  {
+   "t": 1.7,
+   "w": "teve"
+  },
+  {
+   "t": 2.0,
+   "w": "algum"
+  },
+  {
+   "t": 2.32,
+   "w": "tipo"
+  },
+  {
+   "t": 2.58,
+   "w": "de"
+  },
+  {
+   "t": 2.7,
+   "w": "efetividade"
+  },
+  {
+   "t": 3.34,
+   "w": "em"
+  },
+  {
+   "t": 3.8,
+   "w": "mudanças"
+  },
+  {
+   "t": 4.66,
+   "w": "no"
+  },
+  {
+   "t": 5.36,
+   "w": "caminho"
+  },
+  {
+   "t": 5.64,
+   "w": "de"
+  },
+  {
+   "t": 5.78,
+   "w": "um"
+  },
+  {
+   "t": 5.86,
+   "w": "determinado"
+  },
+  {
+   "t": 6.64,
+   "w": "progresso"
+  },
+  {
+   "t": 8.56,
+   "w": "à"
+  },
+  {
+   "t": 8.7,
+   "w": "esquerda."
+  },
+  {
+   "t": 9.18,
+   "w": "Vamos"
+  },
+  {
+   "t": 9.28,
+   "w": "botar"
+  },
+  {
+   "t": 9.48,
+   "w": "progressismo"
+  },
+  {
+   "t": 10.0,
+   "w": "entendido"
+  },
+  {
+   "t": 10.54,
+   "w": "à"
+  },
+  {
+   "t": 10.76,
+   "w": "esquerda."
+  },
+  {
+   "t": 11.88,
+   "w": "Mas"
+  },
+  {
+   "t": 12.44,
+   "w": "isso"
+  },
+  {
+   "t": 12.64,
+   "w": "tudo"
+  },
+  {
+   "t": 12.88,
+   "w": "ele"
+  },
+  {
+   "t": 13.14,
+   "w": "é"
+  },
+  {
+   "t": 13.38,
+   "w": "digerido"
+  },
+  {
+   "t": 14.3,
+   "w": "pelo"
+  },
+  {
+   "t": 14.52,
+   "w": "capital,"
+  },
+  {
+   "t": 15.3,
+   "w": "porque"
+  },
+  {
+   "t": 15.64,
+   "w": "o"
+  },
+  {
+   "t": 15.78,
+   "w": "capitalismo"
+  },
+  {
+   "t": 16.54,
+   "w": "ele"
+  },
+  {
+   "t": 16.86,
+   "w": "engloba"
+  },
+  {
+   "t": 17.58,
+   "w": "em"
+  },
+  {
+   "t": 17.74,
+   "w": "si"
+  },
+  {
+   "t": 17.92,
+   "w": "no"
+  },
+  {
+   "t": 18.06,
+   "w": "seu"
+  },
+  {
+   "t": 18.34,
+   "w": "grande"
+  },
+  {
+   "t": 19.16,
+   "w": "espetáculo,"
+  },
+  {
+   "t": 21.08,
+   "w": "inclusive"
+  },
+  {
+   "t": 21.48,
+   "w": "as"
+  },
+  {
+   "t": 21.7,
+   "w": "formas"
+  },
+  {
+   "t": 21.94,
+   "w": "contraditórias"
+  },
+  {
+   "t": 22.7,
+   "w": "dele."
+  },
+  {
+   "t": 22.82,
+   "w": "Ou"
+  },
+  {
+   "t": 22.94,
+   "w": "seja,"
+  },
+  {
+   "t": 23.14,
+   "w": "você"
+  },
+  {
+   "t": 23.28,
+   "w": "ser"
+  },
+  {
+   "t": 23.54,
+   "w": "anticapitalista,"
+  },
+  {
+   "t": 25.2,
+   "w": "ter"
+  },
+  {
+   "t": 25.4,
+   "w": "uma"
+  },
+  {
+   "t": 25.54,
+   "w": "banda"
+  },
+  {
+   "t": 25.86,
+   "w": "de"
+  },
+  {
+   "t": 26.0,
+   "w": "capitalista,"
+  },
+  {
+   "t": 26.68,
+   "w": "faz"
+  },
+  {
+   "t": 27.18,
+   "w": "parte"
+  },
+  {
+   "t": 27.54,
+   "w": "da"
+  },
+  {
+   "t": 27.7,
+   "w": "lógica"
+  },
+  {
+   "t": 28.02,
+   "w": "própria"
+  },
+  {
+   "t": 28.3,
+   "w": "do"
+  },
+  {
+   "t": 28.42,
+   "w": "capitalismo,"
+  },
+  {
+   "t": 29.04,
+   "w": "que"
+  },
+  {
+   "t": 29.58,
+   "w": "espetaculariza"
+  },
+  {
+   "t": 30.32,
+   "w": "e"
+  },
+  {
+   "t": 30.4,
+   "w": "transforma"
+  },
+  {
+   "t": 30.74,
+   "w": "em"
+  },
+  {
+   "t": 30.8,
+   "w": "mercadoria,"
+  },
+  {
+   "t": 31.32,
+   "w": "inclusive"
+  },
+  {
+   "t": 31.56,
+   "w": "a"
+  },
+  {
+   "t": 31.72,
+   "w": "negação"
+  },
+  {
+   "t": 32.12,
+   "w": "do"
+  },
+  {
+   "t": 32.24,
+   "w": "capitalismo."
+  },
+  {
+   "t": 33.08,
+   "w": "E"
+  },
+  {
+   "t": 33.36,
+   "w": "a"
+  },
+  {
+   "t": 33.44,
+   "w": "indústria"
+  },
+  {
+   "t": 33.76,
+   "w": "cultural"
+  },
+  {
+   "t": 34.08,
+   "w": "de"
+  },
+  {
+   "t": 34.28,
+   "w": "massas,"
+  },
+  {
+   "t": 34.66,
+   "w": "ela"
+  },
+  {
+   "t": 34.82,
+   "w": "contém,"
+  },
+  {
+   "t": 35.3,
+   "w": "inclusive,"
+  },
+  {
+   "t": 36.12,
+   "w": "aquilo"
+  },
+  {
+   "t": 36.44,
+   "w": "que"
+  },
+  {
+   "t": 36.56,
+   "w": "se"
+  },
+  {
+   "t": 36.64,
+   "w": "define"
+  },
+  {
+   "t": 36.9,
+   "w": "como"
+  },
+  {
+   "t": 37.14,
+   "w": "contrário"
+  },
+  {
+   "t": 37.62,
+   "w": "à"
+  },
+  {
+   "t": 37.7,
+   "w": "indústria"
+  },
+  {
+   "t": 37.98,
+   "w": "cultural"
+  },
+  {
+   "t": 38.2,
+   "w": "de"
+  },
+  {
+   "t": 38.36,
+   "w": "massas,"
+  },
+  {
+   "t": 38.9,
+   "w": "que"
+  },
+  {
+   "t": 39.2,
+   "w": "foi"
+  },
+  {
+   "t": 39.4,
+   "w": "a"
+  },
+  {
+   "t": 39.54,
+   "w": "contracultura."
+  },
+  {
+   "t": 40.34,
+   "w": "A"
+  },
+  {
+   "t": 40.56,
+   "w": "contracultura"
+  },
+  {
+   "t": 41.06,
+   "w": "terminou"
+  },
+  {
+   "t": 41.52,
+   "w": "se"
+  },
+  {
+   "t": 41.66,
+   "w": "tornando"
+  },
+  {
+   "t": 42.14,
+   "w": "hegemônica."
+  }
+ ],
+ "antes": "os fãs à esquerda vão achar legal, e aí as pessoas acham que se você vai num show de uma banda de rock, você necessariamente, ok, tem que ser um comunista. Aí eu peço para vocês, de verdade, que são pessoas de esquerda que nos acompanham, leiam Teodoro Adorno? Sério, leiam autores de esquerda. Leem o que Teodoro Adorno acha sobre a indústria cultural. Isso é uma coisa para vocês entenderem.",
+ "depois": "é a ditadura da geração Boomer. Eu vou dar um exemplo para você, para todos os que estão assistindo aqui. O Caetano Veloso foi contra -cultural nos anos 60 e 70, especialmente no começo dos anos 70, ele é colocado no exílico Gilberto Gil, ele começa a produzir no exílico, então tinha uma coisa contestadora. a redemocratização, o Caetano Veloso se torna norma",
+ "publicado": "2026-12-07T19:35:16+00:00",
+ "status": "baixado",
+ "revisado": true,
+ "legenda": "conferida",
+ "folga_ini": 2.0,
+ "dia": "2026-12-08",
+ "baixado_em": "2026-12-08T06:43:35Z",
+ "capa_revisao": "ok",
+ "duracao_final": 49.9
+}

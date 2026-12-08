@@ -1,0 +1,760 @@
+{
+ "inicio": 72.5,
+ "fim": 119.34,
+ "nota": 9.0,
+ "titulo": "Renan Santos: O papel dos carcereiros do algoritmo na polarização",
+ "gancho": "O algoritmo prende você em bolhas de ódio. Renan Santos revela quem são os carcereiros que lucram com essa divisão.",
+ "contexto": "Prisão do algoritmo",
+ "capa_linhas": [
+  [
+   {
+    "t": "OS CARCEREIROS",
+    "cor": "branco"
+   },
+   {
+    "t": "DO ALGORITMO",
+    "cor": "vermelho"
+   }
+  ],
+  [
+   {
+    "t": "E O LUCRO",
+    "cor": "branco"
+   },
+   {
+    "t": "DA TRETA",
+    "cor": "amarelo"
+   }
+  ]
+ ],
+ "capa_legenda": "carcereiros que vivem de conteúdo",
+ "capa_tempo": 11.5,
+ "descricao": "Renan Santos analisa como os algoritmos e influenciadores de treta mantêm o público preso em bolhas de polarização por interesse financeiro.",
+ "tags": [
+  "Renan Santos",
+  "polarização",
+  "algoritmo",
+  "redes sociais",
+  "política",
+  "MBL",
+  "internet",
+  "influenciadores",
+  "bolhas",
+  "debate público"
+ ],
+ "assunto": "Prisão do algoritmo",
+ "preciso": true,
+ "abre_como": "Renan Santos explica como os algoritmos prendem as pessoas em bolhas nas redes sociais.",
+ "fecha_como": "Ele aponta que influenciadores de treta agem como carcereiros para manter o público preso.",
+ "afinado": [
+  42,
+  46
+ ],
+ "tipo": "short",
+ "clip": "Ps_FRkjOfdc_s1",
+ "video": "Ps_FRkjOfdc",
+ "video_titulo": "POLÊMICA: A POLARIZAÇÃO ESTÁ ADOECENDO O BRASIL E O MUNDO",
+ "fonte": "MBL - Movimento Brasil Livre",
+ "fonte_arroba": "@mblivre",
+ "palavras": [
+  {
+   "t": 0.16,
+   "w": "os"
+  },
+  {
+   "t": 0.32,
+   "w": "algoritmos"
+  },
+  {
+   "t": 0.74,
+   "w": "prenderam"
+  },
+  {
+   "t": 1.14,
+   "w": "você"
+  },
+  {
+   "t": 1.34,
+   "w": "em"
+  },
+  {
+   "t": 1.5,
+   "w": "bolhas,"
+  },
+  {
+   "t": 2.06,
+   "w": "ela"
+  },
+  {
+   "t": 2.3,
+   "w": "é"
+  },
+  {
+   "t": 2.38,
+   "w": "necessária."
+  },
+  {
+   "t": 3.1,
+   "w": "E"
+  },
+  {
+   "t": 3.26,
+   "w": "essa"
+  },
+  {
+   "t": 3.44,
+   "w": "é"
+  },
+  {
+   "t": 3.52,
+   "w": "uma"
+  },
+  {
+   "t": 3.58,
+   "w": "prisão"
+  },
+  {
+   "t": 4.02,
+   "w": "que"
+  },
+  {
+   "t": 4.44,
+   "w": "você"
+  },
+  {
+   "t": 4.6,
+   "w": "vai"
+  },
+  {
+   "t": 4.72,
+   "w": "ver"
+  },
+  {
+   "t": 4.84,
+   "w": "quem"
+  },
+  {
+   "t": 4.98,
+   "w": "são"
+  },
+  {
+   "t": 5.18,
+   "w": "os"
+  },
+  {
+   "t": 5.32,
+   "w": "carcereiros,"
+  },
+  {
+   "t": 5.72,
+   "w": "porque"
+  },
+  {
+   "t": 5.8,
+   "w": "quando"
+  },
+  {
+   "t": 5.96,
+   "w": "você"
+  },
+  {
+   "t": 6.16,
+   "w": "tenta"
+  },
+  {
+   "t": 6.44,
+   "w": "sair"
+  },
+  {
+   "t": 6.62,
+   "w": "dela"
+  },
+  {
+   "t": 6.78,
+   "w": "o"
+  },
+  {
+   "t": 6.88,
+   "w": "carcereiro"
+  },
+  {
+   "t": 7.3,
+   "w": "obriga"
+  },
+  {
+   "t": 7.86,
+   "w": "você"
+  },
+  {
+   "t": 7.96,
+   "w": "a"
+  },
+  {
+   "t": 8.02,
+   "w": "ficar"
+  },
+  {
+   "t": 8.12,
+   "w": "lá."
+  },
+  {
+   "t": 8.62,
+   "w": "Aí"
+  },
+  {
+   "t": 8.76,
+   "w": "você"
+  },
+  {
+   "t": 8.86,
+   "w": "vai"
+  },
+  {
+   "t": 8.98,
+   "w": "ter"
+  },
+  {
+   "t": 9.16,
+   "w": "alguns"
+  },
+  {
+   "t": 9.7,
+   "w": "perfis"
+  },
+  {
+   "t": 10.08,
+   "w": "de"
+  },
+  {
+   "t": 10.2,
+   "w": "carcereiro."
+  },
+  {
+   "t": 10.82,
+   "w": "O"
+  },
+  {
+   "t": 11.16,
+   "w": "carcereiro"
+  },
+  {
+   "t": 11.6,
+   "w": "que"
+  },
+  {
+   "t": 11.7,
+   "w": "é"
+  },
+  {
+   "t": 11.74,
+   "w": "o"
+  },
+  {
+   "t": 11.8,
+   "w": "influencer"
+  },
+  {
+   "t": 12.3,
+   "w": "que"
+  },
+  {
+   "t": 12.52,
+   "w": "vende"
+  },
+  {
+   "t": 12.74,
+   "w": "conteúdo"
+  },
+  {
+   "t": 13.72,
+   "w": "de"
+  },
+  {
+   "t": 13.92,
+   "w": "treta."
+  },
+  {
+   "t": 14.34,
+   "w": "O"
+  },
+  {
+   "t": 14.54,
+   "w": "Firmino,"
+  },
+  {
+   "t": 15.28,
+   "w": "né,"
+  },
+  {
+   "t": 15.8,
+   "w": "só"
+  },
+  {
+   "t": 15.96,
+   "w": "vou"
+  },
+  {
+   "t": 16.06,
+   "w": "falar"
+  },
+  {
+   "t": 16.22,
+   "w": "que"
+  },
+  {
+   "t": 16.36,
+   "w": "ele"
+  },
+  {
+   "t": 16.46,
+   "w": "teve"
+  },
+  {
+   "t": 16.6,
+   "w": "um"
+  },
+  {
+   "t": 16.74,
+   "w": "padrão"
+  },
+  {
+   "t": 17.08,
+   "w": "de"
+  },
+  {
+   "t": 17.2,
+   "w": "comportamento"
+  },
+  {
+   "t": 17.72,
+   "w": "na"
+  },
+  {
+   "t": 17.86,
+   "w": "eleição"
+  },
+  {
+   "t": 18.18,
+   "w": "que"
+  },
+  {
+   "t": 18.4,
+   "w": "condizia"
+  },
+  {
+   "t": 18.86,
+   "w": "com"
+  },
+  {
+   "t": 19.26,
+   "w": "o"
+  },
+  {
+   "t": 19.36,
+   "w": "padrão"
+  },
+  {
+   "t": 19.6,
+   "w": "que"
+  },
+  {
+   "t": 19.72,
+   "w": "os"
+  },
+  {
+   "t": 19.82,
+   "w": "influenciadores"
+  },
+  {
+   "t": 20.38,
+   "w": "que"
+  },
+  {
+   "t": 20.58,
+   "w": "eram"
+  },
+  {
+   "t": 20.88,
+   "w": "bancados"
+  },
+  {
+   "t": 21.88,
+   "w": "pelo"
+  },
+  {
+   "t": 22.08,
+   "w": "PL"
+  },
+  {
+   "t": 22.32,
+   "w": "e"
+  },
+  {
+   "t": 22.44,
+   "w": "seus"
+  },
+  {
+   "t": 22.58,
+   "w": "candidatos"
+  },
+  {
+   "t": 23.0,
+   "w": "adotaram"
+  },
+  {
+   "t": 23.58,
+   "w": "em"
+  },
+  {
+   "t": 23.72,
+   "w": "determinado"
+  },
+  {
+   "t": 24.24,
+   "w": "período"
+  },
+  {
+   "t": 24.44,
+   "w": "de"
+  },
+  {
+   "t": 24.6,
+   "w": "tempo."
+  },
+  {
+   "t": 24.84,
+   "w": "E"
+  },
+  {
+   "t": 25.12,
+   "w": "também"
+  },
+  {
+   "t": 25.34,
+   "w": "ele"
+  },
+  {
+   "t": 25.46,
+   "w": "tá"
+  },
+  {
+   "t": 25.54,
+   "w": "adotando"
+  },
+  {
+   "t": 25.78,
+   "w": "o"
+  },
+  {
+   "t": 25.9,
+   "w": "mesmo"
+  },
+  {
+   "t": 26.0,
+   "w": "padrão"
+  },
+  {
+   "t": 26.36,
+   "w": "de"
+  },
+  {
+   "t": 26.48,
+   "w": "cancelamento"
+  },
+  {
+   "t": 27.08,
+   "w": "dos"
+  },
+  {
+   "t": 27.52,
+   "w": "influenciadores"
+  },
+  {
+   "t": 28.0,
+   "w": "ligados"
+  },
+  {
+   "t": 28.3,
+   "w": "ao"
+  },
+  {
+   "t": 28.44,
+   "w": "Nikolas"
+  },
+  {
+   "t": 28.68,
+   "w": "nos"
+  },
+  {
+   "t": 28.82,
+   "w": "ataques"
+  },
+  {
+   "t": 29.12,
+   "w": "que"
+  },
+  {
+   "t": 29.24,
+   "w": "ele"
+  },
+  {
+   "t": 29.32,
+   "w": "faz"
+  },
+  {
+   "t": 29.48,
+   "w": "ao"
+  },
+  {
+   "t": 29.6,
+   "w": "Cleitinho."
+  },
+  {
+   "t": 30.74,
+   "w": "Ô,"
+  },
+  {
+   "t": 31.1,
+   "w": "Firmino"
+  },
+  {
+   "t": 31.46,
+   "w": "é"
+  },
+  {
+   "t": 31.48,
+   "w": "um"
+  },
+  {
+   "t": 31.54,
+   "w": "carcereiro,"
+  },
+  {
+   "t": 32.3,
+   "w": "ele"
+  },
+  {
+   "t": 32.58,
+   "w": "não"
+  },
+  {
+   "t": 32.72,
+   "w": "quer"
+  },
+  {
+   "t": 32.86,
+   "w": "que"
+  },
+  {
+   "t": 32.98,
+   "w": "uma"
+  },
+  {
+   "t": 33.06,
+   "w": "pessoa"
+  },
+  {
+   "t": 33.38,
+   "w": "direita"
+  },
+  {
+   "t": 33.82,
+   "w": "saia"
+  },
+  {
+   "t": 34.22,
+   "w": "da..."
+  },
+  {
+   "t": 34.32,
+   "w": "Ô,"
+  },
+  {
+   "t": 34.7,
+   "w": "ô,"
+  },
+  {
+   "t": 34.72,
+   "w": "ô,"
+  },
+  {
+   "t": 34.76,
+   "w": "não"
+  },
+  {
+   "t": 34.86,
+   "w": "sai"
+  },
+  {
+   "t": 35.06,
+   "w": "da"
+  },
+  {
+   "t": 35.16,
+   "w": "cela"
+  },
+  {
+   "t": 35.38,
+   "w": "não,"
+  },
+  {
+   "t": 35.62,
+   "w": "fica"
+  },
+  {
+   "t": 35.8,
+   "w": "aí!"
+  },
+  {
+   "t": 36.48,
+   "w": "Mesma"
+  },
+  {
+   "t": 36.84,
+   "w": "coisa"
+  },
+  {
+   "t": 37.1,
+   "w": "que"
+  },
+  {
+   "t": 37.24,
+   "w": "aquela"
+  },
+  {
+   "t": 37.36,
+   "w": "Titi"
+  },
+  {
+   "t": 37.64,
+   "w": "Miller,"
+  },
+  {
+   "t": 38.22,
+   "w": "com"
+  },
+  {
+   "t": 38.38,
+   "w": "as"
+  },
+  {
+   "t": 38.5,
+   "w": "pessoas"
+  },
+  {
+   "t": 38.86,
+   "w": "de"
+  },
+  {
+   "t": 39.12,
+   "w": "esquerda"
+  },
+  {
+   "t": 39.7,
+   "w": "que"
+  },
+  {
+   "t": 39.82,
+   "w": "vieram"
+  },
+  {
+   "t": 40.06,
+   "w": "me"
+  },
+  {
+   "t": 40.16,
+   "w": "seguir,"
+  },
+  {
+   "t": 40.44,
+   "w": "ela,"
+  },
+  {
+   "t": 40.54,
+   "w": "não,"
+  },
+  {
+   "t": 41.02,
+   "w": "cuidado"
+  },
+  {
+   "t": 41.28,
+   "w": "lá,"
+  },
+  {
+   "t": 41.66,
+   "w": "olha"
+  },
+  {
+   "t": 41.82,
+   "w": "aqui,"
+  },
+  {
+   "t": 42.1,
+   "w": "Renan,"
+  },
+  {
+   "t": 42.54,
+   "w": "sai"
+  },
+  {
+   "t": 42.64,
+   "w": "daqui!"
+  },
+  {
+   "t": 43.24,
+   "w": "Essas"
+  },
+  {
+   "t": 43.56,
+   "w": "pessoas,"
+  },
+  {
+   "t": 44.36,
+   "w": "elas"
+  },
+  {
+   "t": 44.74,
+   "w": "precisam"
+  },
+  {
+   "t": 45.44,
+   "w": "que"
+  },
+  {
+   "t": 45.56,
+   "w": "você"
+  },
+  {
+   "t": 45.74,
+   "w": "fique"
+  },
+  {
+   "t": 45.98,
+   "w": "preso"
+  },
+  {
+   "t": 46.26,
+   "w": "no"
+  },
+  {
+   "t": 46.32,
+   "w": "algoritmo,"
+  },
+  {
+   "t": 46.82,
+   "w": "porque"
+  }
+ ],
+ "antes": "se torna caricatural como essas figuras da esquerda radical de internet que são caricaturais ou você se torna um bolso minium, entendeu? a cura de uma sociedade que está, de um ocidente que está doente virar disso ela virar de algumas conciliações, cara a conciliação homem e mulher ela é necessária a conciliação entre pessoas razoáveis que foram submetidas à prisão do algoritme então",
+ "depois": "elas ganham dinheiro que você preso ali elas querem que você fique preso cara, você não pode sair ali de um quadradinho porque você quebra um modelo de negócios Lembra que eu falei no começo que o business rock na indústria cultural de massa mesmo sendo contra cultural, chama o que quiser, ele é parte desse mesmo espetáculo maluco da mesma indústria cultural de massa que transforma tudo em mercadoria e que insere tudo isso dentro do capitalismo?",
+ "publicado": "2026-12-07T22:00:16+00:00",
+ "status": "baixado",
+ "revisado": true,
+ "legenda": "conferida",
+ "folga_ini": 2.0,
+ "dia": "2026-12-08",
+ "baixado_em": "2026-12-08T06:44:19Z",
+ "capa_revisao": "REPROVADA: o rosto principal em destaque é de outra pessoa (tela dividida) e não do membro do MBL",
+ "duracao_final": 56.5
+}

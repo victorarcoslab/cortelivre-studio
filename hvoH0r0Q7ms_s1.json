@@ -1,0 +1,786 @@
+{
+ "inicio": 53.86,
+ "fim": 122.09,
+ "nota": 9.0,
+ "titulo": "Kim Kataguiri: o Brasil é um país patrimonialista",
+ "gancho": "O político age como se o dinheiro público fosse dele, mas o problema é que o povo acredita nisso. Kim Kataguiri explica a raiz dessa distorção.",
+ "contexto": "O país patrimonialista",
+ "capa_linhas": [
+  [
+   {
+    "t": "O PODER",
+    "cor": "branco"
+   },
+   {
+    "t": "É DO",
+    "cor": "branco"
+   }
+  ],
+  [
+   {
+    "t": "POLÍTICO?",
+    "cor": "vermelho"
+   }
+  ]
+ ],
+ "capa_legenda": "o político acredita que o poder é dele",
+ "capa_tempo": 1.14,
+ "descricao": "Kim Kataguiri analisa a cultura política do Brasil, onde o cidadão muitas vezes trata o parlamentar como figura paterna e o orçamento como propriedade privada.",
+ "tags": [
+  "Kim Kataguiri",
+  "politica",
+  "patrimonialismo",
+  "congresso",
+  "brasil",
+  "orcamento",
+  "deputados",
+  "missao no alvo"
+ ],
+ "assunto": "Cultura política brasileira",
+ "preciso": true,
+ "abre_como": "Explica a mentalidade patrimonialista da política brasileira.",
+ "fecha_como": "Mostra como o cidadão enxerga o político como favorável.",
+ "afinado": [
+  0,
+  17
+ ],
+ "tipo": "short",
+ "clip": "hvoH0r0Q7ms_s1",
+ "video": "hvoH0r0Q7ms",
+ "video_titulo": "O SENADO continua na mão do CENTRÃO",
+ "fonte": "Kim Kataguiri",
+ "fonte_arroba": "@kimkataguiri",
+ "palavras": [
+  {
+   "t": 0.46,
+   "w": "estamos"
+  },
+  {
+   "t": 0.7,
+   "w": "num"
+  },
+  {
+   "t": 0.88,
+   "w": "país"
+  },
+  {
+   "t": 1.1,
+   "w": "em"
+  },
+  {
+   "t": 1.32,
+   "w": "que"
+  },
+  {
+   "t": 1.5,
+   "w": "o"
+  },
+  {
+   "t": 2.42,
+   "w": "político"
+  },
+  {
+   "t": 2.78,
+   "w": "acredita"
+  },
+  {
+   "t": 3.42,
+   "w": "que"
+  },
+  {
+   "t": 3.54,
+   "w": "o"
+  },
+  {
+   "t": 3.62,
+   "w": "poder"
+  },
+  {
+   "t": 3.84,
+   "w": "é"
+  },
+  {
+   "t": 3.96,
+   "w": "dele,"
+  },
+  {
+   "t": 4.5,
+   "w": "que"
+  },
+  {
+   "t": 4.72,
+   "w": "o"
+  },
+  {
+   "t": 4.8,
+   "w": "dinheiro"
+  },
+  {
+   "t": 5.06,
+   "w": "é"
+  },
+  {
+   "t": 5.2,
+   "w": "dele,"
+  },
+  {
+   "t": 5.56,
+   "w": "que"
+  },
+  {
+   "t": 5.64,
+   "w": "o"
+  },
+  {
+   "t": 5.68,
+   "w": "orçamento"
+  },
+  {
+   "t": 5.98,
+   "w": "público"
+  },
+  {
+   "t": 6.3,
+   "w": "é"
+  },
+  {
+   "t": 6.44,
+   "w": "dele,"
+  },
+  {
+   "t": 6.9,
+   "w": "mas"
+  },
+  {
+   "t": 7.42,
+   "w": "o"
+  },
+  {
+   "t": 7.54,
+   "w": "problema"
+  },
+  {
+   "t": 7.8,
+   "w": "maior"
+  },
+  {
+   "t": 8.08,
+   "w": "é"
+  },
+  {
+   "t": 8.22,
+   "w": "que"
+  },
+  {
+   "t": 8.4,
+   "w": "a"
+  },
+  {
+   "t": 9.04,
+   "w": "população"
+  },
+  {
+   "t": 9.56,
+   "w": "acredita"
+  },
+  {
+   "t": 10.08,
+   "w": "que"
+  },
+  {
+   "t": 10.54,
+   "w": "o"
+  },
+  {
+   "t": 10.62,
+   "w": "poder"
+  },
+  {
+   "t": 10.84,
+   "w": "é"
+  },
+  {
+   "t": 10.98,
+   "w": "do"
+  },
+  {
+   "t": 11.06,
+   "w": "político,"
+  },
+  {
+   "t": 11.66,
+   "w": "a"
+  },
+  {
+   "t": 11.82,
+   "w": "população"
+  },
+  {
+   "t": 12.3,
+   "w": "acredita"
+  },
+  {
+   "t": 12.72,
+   "w": "que"
+  },
+  {
+   "t": 12.84,
+   "w": "o"
+  },
+  {
+   "t": 12.9,
+   "w": "orçamento"
+  },
+  {
+   "t": 13.24,
+   "w": "é"
+  },
+  {
+   "t": 13.34,
+   "w": "do"
+  },
+  {
+   "t": 13.42,
+   "w": "político."
+  },
+  {
+   "t": 14.02,
+   "w": "E"
+  },
+  {
+   "t": 14.42,
+   "w": "isso"
+  },
+  {
+   "t": 14.66,
+   "w": "pode"
+  },
+  {
+   "t": 14.96,
+   "w": "parecer"
+  },
+  {
+   "t": 15.36,
+   "w": "um"
+  },
+  {
+   "t": 15.56,
+   "w": "pouco"
+  },
+  {
+   "t": 15.74,
+   "w": "esquisito"
+  },
+  {
+   "t": 16.3,
+   "w": "para"
+  },
+  {
+   "t": 16.46,
+   "w": "quem"
+  },
+  {
+   "t": 16.6,
+   "w": "vive"
+  },
+  {
+   "t": 16.84,
+   "w": "numa"
+  },
+  {
+   "t": 17.0,
+   "w": "bolha"
+  },
+  {
+   "t": 17.28,
+   "w": "de"
+  },
+  {
+   "t": 17.4,
+   "w": "classe"
+  },
+  {
+   "t": 17.62,
+   "w": "média,"
+  },
+  {
+   "t": 18.26,
+   "w": "mas"
+  },
+  {
+   "t": 18.86,
+   "w": "a"
+  },
+  {
+   "t": 18.96,
+   "w": "maior"
+  },
+  {
+   "t": 19.12,
+   "w": "parte"
+  },
+  {
+   "t": 19.28,
+   "w": "do"
+  },
+  {
+   "t": 19.42,
+   "w": "nosso"
+  },
+  {
+   "t": 19.56,
+   "w": "país"
+  },
+  {
+   "t": 19.76,
+   "w": "é"
+  },
+  {
+   "t": 19.9,
+   "w": "pobre,"
+  },
+  {
+   "t": 20.28,
+   "w": "miserável."
+  },
+  {
+   "t": 20.76,
+   "w": "E"
+  },
+  {
+   "t": 22.0,
+   "w": "dentro"
+  },
+  {
+   "t": 22.32,
+   "w": "desse"
+  },
+  {
+   "t": 22.7,
+   "w": "Brasil"
+  },
+  {
+   "t": 23.46,
+   "w": "real,"
+  },
+  {
+   "t": 24.36,
+   "w": "as"
+  },
+  {
+   "t": 24.96,
+   "w": "pessoas"
+  },
+  {
+   "t": 25.22,
+   "w": "realmente"
+  },
+  {
+   "t": 25.58,
+   "w": "acreditam"
+  },
+  {
+   "t": 26.12,
+   "w": "que"
+  },
+  {
+   "t": 26.24,
+   "w": "quando"
+  },
+  {
+   "t": 26.68,
+   "w": "um"
+  },
+  {
+   "t": 27.26,
+   "w": "parlamentar..."
+  },
+  {
+   "t": 27.96,
+   "w": "Primeiro,"
+  },
+  {
+   "t": 28.68,
+   "w": "elas"
+  },
+  {
+   "t": 29.04,
+   "w": "não"
+  },
+  {
+   "t": 29.16,
+   "w": "sabem"
+  },
+  {
+   "t": 29.36,
+   "w": "qual"
+  },
+  {
+   "t": 29.52,
+   "w": "é"
+  },
+  {
+   "t": 29.54,
+   "w": "a"
+  },
+  {
+   "t": 29.62,
+   "w": "função"
+  },
+  {
+   "t": 29.84,
+   "w": "de"
+  },
+  {
+   "t": 29.96,
+   "w": "deputado."
+  },
+  {
+   "t": 31.1,
+   "w": "Aliás,"
+  },
+  {
+   "t": 32.16,
+   "w": "eu"
+  },
+  {
+   "t": 32.28,
+   "w": "nem"
+  },
+  {
+   "t": 32.38,
+   "w": "precisaria"
+  },
+  {
+   "t": 32.92,
+   "w": "ir"
+  },
+  {
+   "t": 33.18,
+   "w": "para"
+  },
+  {
+   "t": 34.08,
+   "w": "as"
+  },
+  {
+   "t": 34.18,
+   "w": "camadas"
+  },
+  {
+   "t": 34.48,
+   "w": "mais"
+  },
+  {
+   "t": 34.74,
+   "w": "pobres"
+  },
+  {
+   "t": 35.14,
+   "w": "para"
+  },
+  {
+   "t": 36.04,
+   "w": "falar"
+  },
+  {
+   "t": 36.36,
+   "w": "sobre"
+  },
+  {
+   "t": 37.12,
+   "w": "pessoas"
+  },
+  {
+   "t": 37.58,
+   "w": "que"
+  },
+  {
+   "t": 37.76,
+   "w": "não"
+  },
+  {
+   "t": 37.88,
+   "w": "sabem"
+  },
+  {
+   "t": 38.14,
+   "w": "o"
+  },
+  {
+   "t": 38.24,
+   "w": "papel"
+  },
+  {
+   "t": 38.42,
+   "w": "de"
+  },
+  {
+   "t": 38.52,
+   "w": "um"
+  },
+  {
+   "t": 38.6,
+   "w": "deputado."
+  },
+  {
+   "t": 39.0,
+   "w": "Ricos,"
+  },
+  {
+   "t": 39.92,
+   "w": "em"
+  },
+  {
+   "t": 40.38,
+   "w": "grande"
+  },
+  {
+   "t": 40.7,
+   "w": "medida,"
+  },
+  {
+   "t": 41.4,
+   "w": "não"
+  },
+  {
+   "t": 41.62,
+   "w": "sabem"
+  },
+  {
+   "t": 41.94,
+   "w": "qual"
+  },
+  {
+   "t": 42.16,
+   "w": "é"
+  },
+  {
+   "t": 42.24,
+   "w": "o"
+  },
+  {
+   "t": 42.3,
+   "w": "papel"
+  },
+  {
+   "t": 42.5,
+   "w": "de"
+  },
+  {
+   "t": 42.64,
+   "w": "um"
+  },
+  {
+   "t": 42.68,
+   "w": "parlamentar."
+  },
+  {
+   "t": 45.98,
+   "w": "E,"
+  },
+  {
+   "t": 46.66,
+   "w": "infelizmente,"
+  },
+  {
+   "t": 47.84,
+   "w": "quando"
+  },
+  {
+   "t": 48.58,
+   "w": "um"
+  },
+  {
+   "t": 48.98,
+   "w": "parlamentar"
+  },
+  {
+   "t": 49.48,
+   "w": "inaugura"
+  },
+  {
+   "t": 50.1,
+   "w": "uma"
+  },
+  {
+   "t": 51.04,
+   "w": "obra"
+  },
+  {
+   "t": 51.44,
+   "w": "na"
+  },
+  {
+   "t": 52.38,
+   "w": "sua"
+  },
+  {
+   "t": 52.56,
+   "w": "cidade,"
+  },
+  {
+   "t": 53.04,
+   "w": "no"
+  },
+  {
+   "t": 53.14,
+   "w": "seu"
+  },
+  {
+   "t": 53.26,
+   "w": "reduto"
+  },
+  {
+   "t": 53.58,
+   "w": "eleitoral,"
+  },
+  {
+   "t": 54.38,
+   "w": "o"
+  },
+  {
+   "t": 55.8,
+   "w": "cidadão"
+  },
+  {
+   "t": 56.16,
+   "w": "acha"
+  },
+  {
+   "t": 56.34,
+   "w": "que"
+  },
+  {
+   "t": 56.44,
+   "w": "ele"
+  },
+  {
+   "t": 56.52,
+   "w": "está"
+  },
+  {
+   "t": 56.58,
+   "w": "fazendo"
+  },
+  {
+   "t": 56.78,
+   "w": "um"
+  },
+  {
+   "t": 56.92,
+   "w": "favor."
+  },
+  {
+   "t": 58.12,
+   "w": "O"
+  },
+  {
+   "t": 58.46,
+   "w": "cidadão"
+  },
+  {
+   "t": 58.78,
+   "w": "acha"
+  },
+  {
+   "t": 59.06,
+   "w": "que"
+  },
+  {
+   "t": 59.18,
+   "w": "ele"
+  },
+  {
+   "t": 59.28,
+   "w": "está"
+  },
+  {
+   "t": 59.4,
+   "w": "recebendo"
+  },
+  {
+   "t": 59.8,
+   "w": "um"
+  },
+  {
+   "t": 59.94,
+   "w": "presente."
+  },
+  {
+   "t": 60.92,
+   "w": "O"
+  },
+  {
+   "t": 61.44,
+   "w": "cidadão"
+  },
+  {
+   "t": 61.94,
+   "w": "vê,"
+  },
+  {
+   "t": 62.64,
+   "w": "como"
+  },
+  {
+   "t": 63.12,
+   "w": "nós"
+  },
+  {
+   "t": 63.32,
+   "w": "estamos"
+  },
+  {
+   "t": 63.6,
+   "w": "num"
+  },
+  {
+   "t": 63.76,
+   "w": "país"
+  },
+  {
+   "t": 63.94,
+   "w": "patrimonialista,"
+  },
+  {
+   "t": 65.22,
+   "w": "o"
+  },
+  {
+   "t": 65.36,
+   "w": "político"
+  },
+  {
+   "t": 65.8,
+   "w": "quase"
+  },
+  {
+   "t": 66.18,
+   "w": "como"
+  },
+  {
+   "t": 66.38,
+   "w": "uma"
+  },
+  {
+   "t": 66.52,
+   "w": "figura"
+  },
+  {
+   "t": 66.88,
+   "w": "paterna."
+  }
+ ],
+ "antes": "diria por Quim, mas nem do Leão, o Quim do Dém. O maior interesse de bastidor, mas é o interesse de bastidor que só fica mais claro quando você está no bastidor, mas que é possível de você evidenciar e de você constatar estando de fora, é de que nós estamos num país patrimonialista.",
+ "depois": "Não atoa, algumas pessoas chamam o nosso presidente de Painho, mas isso não se reproduz só na presidência da república, isso se reproduz no prefeito, se reproduz no vereador, isso se reproduz no deputado federal, se reproduz no senador. A maior parte do nosso senado, e não se iludam, o discurso de que o Parlamento é de direita, ele é um discurso da esquerda e um discurso do eleitor iludido",
+ "publicado": "2026-12-07T21:19:06+00:00",
+ "status": "baixado",
+ "revisado": true,
+ "legenda": "conferida",
+ "folga_ini": 2.0,
+ "dia": "2026-12-08",
+ "baixado_em": "2026-12-08T06:45:10Z",
+ "capa_revisao": "ok",
+ "duracao_final": 67.6
+}
