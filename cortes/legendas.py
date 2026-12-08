@@ -113,7 +113,7 @@ def conferir_com_audio(palavras: list[dict], audio: Path, bloco_s: float = 240.0
         try:
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", str(audio), "-ac", "1", "-ar", "16000", "-b:a", "40k", str(mp3)], check=True)
             user = "TRANSCRIÇÃO AUTOMÁTICA (nomes que costumam aparecer: " + VOCAB + ")\n" + "\n".join(f"{k + 1}: {' '.join(p['w'] for p in l)}" for k, l in enumerate(bloco))
-            corr = (ask_json(SIS, user, images=[str(mp3)], temperature=0.0) or {}).get("linhas") or {}
+            corr = (ask_json(SIS, user, images=[str(mp3)], temperature=0.0, forte=True) or {}).get("linhas") or {}
         except Exception as e:
             log(f"[legendas] conferência com áudio indisponível ({str(e)[:100]}); fica a transcrição do whisper")
         for k, l in enumerate(bloco):
