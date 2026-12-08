@@ -242,6 +242,15 @@ def escolher(video: dict, assuntos_recentes: list[str]) -> list[dict]:
             if not ok:
                 continue
             c["revisado"] = True
+            if video.get("audio"):                                            # legenda: modelo grande + conferência ouvindo o áudio
+                try:
+                    import legendas
+                    pf = legendas.conferir_com_audio(legendas.fino(video["audio"], c["inicio"], c["fim"]), video["audio"])
+                    if len(pf) >= 0.6 * len(c["palavras"]):
+                        c["palavras"] = [{"t": round(max(0.0, p["t"] - c["inicio"]), 2), "w": p["w"]} for p in pf]
+                        c["legenda"] = "conferida"
+                except Exception as e:
+                    log(f"[legendas] {c['clip']}: ficou a transcrição simples ({str(e)[:120]})")
             usados.append(c)
         out.extend(usados)
     log(f"[escolher] {video['id']}: {sum(1 for o in out if o['tipo'] == 'short')} shorts, {sum(1 for o in out if o['tipo'] == 'longo')} longos")
