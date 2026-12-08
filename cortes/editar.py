@@ -254,6 +254,7 @@ def editar(c: dict, src: Path) -> dict:
     corpo = wd / "corpo.mp4"
     sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", wd / "lista.txt", "-c", "copy", corpo])
     total = duracao(corpo)
+    log(f"[editar] {c['clip']}: corpo de {total:.0f} s em {len(segs)} pedaços; montando")
     # 2) legenda no tempo novo
     pal = []
     for p in pal_src:

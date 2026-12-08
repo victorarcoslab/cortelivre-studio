@@ -160,6 +160,7 @@ jobs:
           key: kokoro-pt-v1
       - name: dependências
         run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
           sudo apt-get install -y -q ffmpeg espeak-ng >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg espeak-ng >/dev/null)
           pip install -q pillow "opencv-python-headless<5" numpy requests edge-tts
           if [ ! -x /opt/kokoro/bin/python ]; then
