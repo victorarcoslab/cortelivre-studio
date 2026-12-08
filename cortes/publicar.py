@@ -62,6 +62,26 @@ def proximo_horario(tipo: str, postados: list[dict]) -> datetime:
     return agora() + timedelta(hours=1)
 
 
+def sincronizar(postados: list[dict]) -> None:
+    """Acerta os horários guardados com o que está de fato no YouTube (vídeo adiantado, publicado à mão ou apagado),
+    para a agenda não reservar horário que já ficou livre."""
+    futuros = [p for p in postados if p.get("youtube_id") and de_iso(p["publica_em"]) > agora() - timedelta(hours=1)]
+    for i in range(0, len(futuros), 50):
+        lote = futuros[i:i + 50]
+        try:
+            itens = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "status", "id": ",".join(p["youtube_id"] for p in lote)},
+                                 headers=_h(), timeout=30).json().get("items", [])
+        except Exception:
+            return
+        real = {v["id"]: v["status"] for v in itens}
+        for p in lote:
+            st = real.get(p["youtube_id"])
+            if st is None or st.get("privacyStatus") == "public" or not st.get("publishAt"):
+                p["publica_em"] = iso(agora() - timedelta(hours=2))          # já no ar (ou removido): o horário antigo fica livre
+            else:
+                p["publica_em"] = iso(de_iso(st["publishAt"].replace(".000Z", "Z").replace(".0Z", "Z")))
+
+
 def descricao(c: dict) -> str:
     tags = " ".join("#" + "".join(ch for ch in t if ch.isalnum()) for t in c.get("tags", [])[:3])
     return (f"{c['descricao']}\n\n🎬 Vídeo original completo: {c['video_titulo']}\nhttps://www.youtube.com/watch?v={c['video']}"

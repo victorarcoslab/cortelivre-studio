@@ -17,6 +17,8 @@ def produzir() -> None:
     fila = ler("fila.json", [])
     postados = ler("postados.json", [])
     saida = DATA / "amostras"; saida.mkdir(exist_ok=True)
+    if publicar_de_verdade() and publicar.pronto():
+        publicar.sincronizar(postados); gravar("postados.json", postados)
     feitos = 0
     for c in fila:
         if c["status"] != "baixado":
