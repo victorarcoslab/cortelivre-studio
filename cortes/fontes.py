@@ -83,7 +83,7 @@ def coletar() -> None:
             v = vistos.get(vid)
             if v and v.get("refeito") != rf.get("n"):
                 v.update(status="novo", refeito=rf.get("n")); v.pop("tentativas", None)
-                fila = [c for c in fila if c.get("video") != vid or c.get("status") == "postado"]
+                fila = [c for c in fila if c.get("video") != vid or (c.get("status") == "postado" and not rf.get("tudo"))]
                 log(f"[fontes] {vid}: volta para a fila a pedido (refazer {rf.get('n')})")
         gravar("fila.json", fila); gravar("vistos.json", vistos)
     limite = agora() - timedelta(hours=CFG["idade_max_h"])
