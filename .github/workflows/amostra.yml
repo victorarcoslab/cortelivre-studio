@@ -1,0 +1,81 @@
+name: amostra-corte
+# Amostra única para o Victor (não posta nada, não grava o estado do canal).
+on:
+  push:
+    branches: ["claude/project-thread-1rjcbx"]
+    paths: ["amostra/**", ".github/workflows/amostra.yml"]
+concurrency: {group: amostra-corte, cancel-in-progress: true}
+permissions: {contents: read}
+env: {PYTHONUNBUFFERED: "1", PYTHONUTF8: "1"}
+jobs:
+  refs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env: {ENV_FILES: "${{ secrets.ENV_FILES }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+        run: |
+          echo "$ENV_FILES" | base64 -d | tar xz; python3 cortes/state.py restore
+          pip install -q requests
+          python3 amostra/achar.py refs
+      - uses: actions/upload-artifact@v4
+        with: {name: a1, path: amostra/out, retention-days: 2}
+  audio:
+    needs: refs
+    runs-on: [self-hosted, cortes]
+    timeout-minutes: 90
+    defaults: {run: {shell: cmd}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: a1, path: amostra/out}
+      - run: python -m pip install -q -U --user "yt-dlp[default]" imageio-ffmpeg
+      - run: python amostra/achar.py audio
+      - uses: actions/upload-artifact@v4
+        with: {name: a2, path: amostra/out, retention-days: 2}
+      - if: always()
+        run: if exist amostra\out rmdir /s /q amostra\out
+  local:
+    needs: audio
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: a2, path: amostra/out}
+      - run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          pip install -q faster-whisper numpy
+          python3 amostra/achar.py local
+          rm -f amostra/out/orig_audio.*
+      - uses: actions/upload-artifact@v4
+        with: {name: a3, path: amostra/out, retention-days: 2}
+  video:
+    needs: local
+    runs-on: [self-hosted, cortes]
+    timeout-minutes: 60
+    defaults: {run: {shell: cmd}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: a3, path: amostra/out}
+      - run: python -m pip install -q -U --user "yt-dlp[default]" imageio-ffmpeg
+      - run: python amostra/achar.py video
+      - uses: actions/upload-artifact@v4
+        with: {name: a4, path: amostra/out, retention-days: 2}
+      - if: always()
+        run: if exist amostra\out rmdir /s /q amostra\out
+  palavras:
+    needs: video
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: a4, path: amostra/out}
+      - run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          pip install -q faster-whisper numpy
+          python3 amostra/achar.py palavras
+      - uses: actions/upload-artifact@v4
+        with: {name: final, path: amostra/out, retention-days: 5}
