@@ -1,33 +1,105 @@
 {
-  "canal": {
-    "nome": "Missão no Alvo",
-    "arroba": "@MissaoNoAlvo",
-    "aviso": "Canal independente de cortes, feito por fãs. Não é canal oficial do MBL nem do Partido Missão. Os cortes seguem a liberação pública do grupo para canais de cortes (veja POLITICA_CORTES.md no repositório do canal). Titular do vídeo original: para pedir remoção, comente no vídeo que tiramos do ar.",
-    "categoria": "25",
-    "idioma": "pt-BR"
+ "canal": {
+  "nome": "Missão no Alvo",
+  "arroba": "@MissaoNoAlvo",
+  "aviso": "Canal independente de cortes, feito por fãs. Não é canal oficial do MBL nem do Partido Missão. Os cortes seguem a liberação pública do grupo para canais de cortes (veja POLITICA_CORTES.md no repositório do canal). Titular do vídeo original: para pedir remoção, comente no vídeo que tiramos do ar.",
+  "categoria": "25",
+  "idioma": "pt-BR"
+ },
+ "fontes": [
+  {
+   "id": "UCMLluq-qSne85Un73ToYI2w",
+   "nome": "Renan Santos",
+   "playlist": "PLX1toZCWJ-8E",
+   "arroba": "@renansantosmbl",
+   "peso": 3
   },
-  "fontes": [
-    {"id": "UCMLluq-qSne85Un73ToYI2w", "nome": "Renan Santos", "playlist": "PLX1toZCWJ-8E", "arroba": "@renansantosmbl", "peso": 3},
-    {"id": "UCkSjy-IOEq-eMtarZl2uH1Q", "nome": "Arthur do Val - MamãeFalei", "playlist": "PLanGng7G6XAA", "arroba": "@mamaefalei", "peso": 3},
-    {"id": "UCh1v_EBiec_vziumJemWSwg", "nome": "Partido Missão", "playlist": "PLQuVckA0xxtw", "arroba": "@partidomissao", "peso": 2},
-    {"id": "UC8QAdpiEWAOg3AOCCFDCOYw", "nome": "MBL - Movimento Brasil Livre", "playlist": "PLF05yIi1ejfs", "arroba": "@mblivre", "peso": 2},
-    {"id": "UCpHQyEuBXwYBvXC1_NResCg", "nome": "Kim Kataguiri", "playlist": "PLKbnP5gkeRlc", "arroba": "@kimkataguiri", "peso": 2},
-    {"id": "UCSKEBZK1vARYm9JAzzXuRCQ", "nome": "Ana Hering", "playlist": "PLHQqUGNkR_2g", "arroba": "@anahering", "peso": 2}
-  ],
-  "por_dia": {"short": 3, "longo": 5},
-  "por_video": {"short": 2, "longo": 2},
-  "horarios_brt": {"short": ["11:45", "17:30", "20:30"], "longo": ["07:00", "10:30", "13:30", "18:00", "21:00"]},
-  "short": {"min_s": 28, "max_s": 80, "w": 1080, "h": 1920},
-  "longo": {"min_s": 300, "max_s": 840, "w": 1920, "h": 1080},
-  "idade_max_h": 40,
-  "videos_por_rodada": 5,
-  "audio_max_s_rodada": 14400,
-  "duracao_max_fonte_s": 12600,
-  "duracao_min_fonte_s": 240,
-  "altura_download": 1080,
-  "voz": "pm_alex",
-  "voz_reserva": "pt-BR-AntonioNeural",
-  "nota_minima": 6,
-  "tiktok": false,
-  "refazer": {"n": 6, "tudo": true, "videos": ["IxbRGTVH-LY", "rIHIeJVH0t0", "lzMUIGOb8SU", "hvoH0r0Q7ms", "Ps_FRkjOfdc", "vTA0AZtKves"]}
+  {
+   "id": "UCkSjy-IOEq-eMtarZl2uH1Q",
+   "nome": "Arthur do Val - MamãeFalei",
+   "playlist": "PLanGng7G6XAA",
+   "arroba": "@mamaefalei",
+   "peso": 3
+  },
+  {
+   "id": "UCh1v_EBiec_vziumJemWSwg",
+   "nome": "Partido Missão",
+   "playlist": "PLQuVckA0xxtw",
+   "arroba": "@partidomissao",
+   "peso": 2
+  },
+  {
+   "id": "UC8QAdpiEWAOg3AOCCFDCOYw",
+   "nome": "MBL - Movimento Brasil Livre",
+   "playlist": "PLF05yIi1ejfs",
+   "arroba": "@mblivre",
+   "peso": 2
+  },
+  {
+   "id": "UCpHQyEuBXwYBvXC1_NResCg",
+   "nome": "Kim Kataguiri",
+   "playlist": "PLKbnP5gkeRlc",
+   "arroba": "@kimkataguiri",
+   "peso": 2
+  },
+  {
+   "id": "UCSKEBZK1vARYm9JAzzXuRCQ",
+   "nome": "Ana Hering",
+   "playlist": "PLHQqUGNkR_2g",
+   "arroba": "@anahering",
+   "peso": 2
+  }
+ ],
+ "por_video": {
+  "short": 3,
+  "longo": 2
+ },
+ "short": {
+  "min_s": 20,
+  "max_s": 80,
+  "w": 1080,
+  "h": 1920
+ },
+ "longo": {
+  "min_s": 300,
+  "max_s": 840,
+  "w": 1920,
+  "h": 1080
+ },
+ "idade_max_h": 120,
+ "videos_por_rodada": 8,
+ "audio_max_s_rodada": 14400,
+ "duracao_max_fonte_s": 12600,
+ "duracao_min_fonte_s": 240,
+ "altura_download": 1080,
+ "voz": "pm_alex",
+ "voz_reserva": "pt-BR-AntonioNeural",
+ "nota_minima": 6,
+ "tiktok": false,
+ "recomeco": "2026-12-10",
+ "referencias": [
+  "UC_hb3-hOFioxkjGrhvUIbOA",
+  "UCpPyRaiF4tUC1-j3bSFcw3g",
+  "UCCyg5qwGOWaW3WCWExAndIQ",
+  "UC2rk0qM7_63doftlVZbDCBA",
+  "UCfEJAoOc9CtMjfPuoo6s9sw",
+  "UClo9YdIHknu1Tgf_w6jqOMw",
+  "UCZgq9x4I2USHERyambVh_lQ",
+  "UC7Dw1uCLDJ2b_XdYe2DbSPA",
+  "UC7PpQV6aBZYxiBH2TpQcKHw",
+  "UCmAheoPv8yJrVNOKw8OcT0A"
+ ],
+ "ref_dias": 12,
+ "ref_views_min": 1000,
+ "ref_por_rodada": 14,
+ "intervalo_min": {
+  "short": 30,
+  "longo": 45
+ },
+ "max_downloads_rodada": {
+  "short": 10,
+  "longo": 6
+ },
+ "max_por_fonte_rodada": 6,
+ "marca_opacidade": 0.5
 }
